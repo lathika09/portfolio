@@ -127,24 +127,22 @@ export function ContactSection() {
     window.setTimeout(() => setResumeHint(false), 4500);
   };
 
+  const [headingStarted, setHeadingStarted] = useState(false);
+
   return (
     <section
       id="contact"
-      className="bg-tech-grid relative overflow-x-clip bg-surface py-24 transition-colors sm:py-32 lg:py-36"
+      className="bg-tech-grid relative scroll-mt-nav overflow-x-clip bg-surface py-10 transition-colors sm:py-28 lg:py-32"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 55% 50% at 50% 8%, var(--contact-glow-a), transparent 70%), radial-gradient(ellipse 45% 45% at 18% 82%, var(--contact-glow-b), transparent 70%)",
-        }}
+        className="bg-contact-glow pointer-events-none absolute inset-0"
       />
 
       <Container size="wide" className="relative z-10 space-y-16">
         {/* Cinematic kinetic typography reveal */}
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase">
+          <div className="inline-flex items-center gap-3 font-mono text-xs tracking-chapter uppercase">
             <span className="text-highlight">06</span>
             <span aria-hidden="true" className="h-px w-8 bg-border" />
             <span className="text-muted-foreground">Start a conversation</span>
@@ -152,21 +150,34 @@ export function ContactSection() {
 
           <h2 className="text-display-contact font-heading font-semibold text-foreground uppercase">
             {ENDING_LINES.map((line, idx) => (
-              <span key={line.text} className="block overflow-hidden pb-1">
+              <span key={line.text} className="block pb-1">
                 <motion.span
-                  initial={reducedMotion ? false : { y: "105%", opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{
-                    duration: 0.72,
-                    delay: idx * 0.1,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={
-                    line.highlight
-                      ? "inline-block text-highlight"
-                      : "inline-block"
+                  initial={
+                    reducedMotion
+                      ? false
+                      : {
+                          y: "110%",
+                          opacity: 0,
+                          filter: "blur(8px)",
+                        }
                   }
+                  whileInView={{
+                    y: "0%",
+                    opacity: 1,
+                    filter: "blur(0px)",
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.3,
+                  }}
+                  transition={{
+                    duration: 0.9,
+                    delay: idx * 0.16,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`inline-block ${
+                    line.highlight ? "text-highlight" : ""
+                  }`}
                 >
                   {line.text}
                 </motion.span>
@@ -207,7 +218,7 @@ export function ContactSection() {
                       className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-surface"
                     >
                       <div>
-                        <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+                        <p className="font-mono text-label tracking-meta text-muted-foreground uppercase">
                           {link.label}
                         </p>
                         <p className="mt-1 font-heading text-base font-medium text-foreground">
@@ -228,7 +239,7 @@ export function ContactSection() {
                     className="flex items-center justify-between gap-4 p-5"
                   >
                     <div>
-                      <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+                      <p className="font-mono text-label tracking-meta text-muted-foreground uppercase">
                         {link.label}
                       </p>
                       <p className="mt-1 font-mono text-xs text-muted-foreground/85">
@@ -249,7 +260,7 @@ export function ContactSection() {
                 className="group flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-surface"
               >
                 <div>
-                  <p className="font-mono text-[11px] tracking-[0.16em] text-highlight uppercase">
+                  <p className="font-mono text-label tracking-meta text-highlight uppercase">
                     Resume
                   </p>
                   <p className="mt-1 font-heading text-base font-medium text-foreground">
@@ -280,10 +291,10 @@ export function ContactSection() {
             className="shadow-editorial space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:col-span-7"
           >
             <div className="flex items-center justify-between border-b border-border/80 pb-4">
-              <p className="font-mono text-xs tracking-[0.16em] text-foreground uppercase">
+              <p className="font-mono text-xs tracking-meta text-foreground uppercase">
                 Send a message
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="font-mono text-label text-muted-foreground">
                 SMTP · lathikakotian34@gmail.com
               </span>
             </div>
@@ -292,7 +303,7 @@ export function ContactSection() {
               <div className="space-y-2">
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-[11px] tracking-wider text-muted-foreground uppercase"
+                  className="block font-mono text-label tracking-wider text-muted-foreground uppercase"
                 >
                   Name
                 </label>
@@ -316,7 +327,7 @@ export function ContactSection() {
               <div className="space-y-2">
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono text-[11px] tracking-wider text-muted-foreground uppercase"
+                  className="block font-mono text-label tracking-wider text-muted-foreground uppercase"
                 >
                   Email
                 </label>
@@ -341,7 +352,7 @@ export function ContactSection() {
             <div className="space-y-2">
               <label
                 htmlFor="contact-subject"
-                className="block font-mono text-[11px] tracking-wider text-muted-foreground uppercase"
+                className="block font-mono text-label tracking-wider text-muted-foreground uppercase"
               >
                 Subject
               </label>
@@ -364,7 +375,7 @@ export function ContactSection() {
             <div className="space-y-2">
               <label
                 htmlFor="contact-message"
-                className="block font-mono text-[11px] tracking-wider text-muted-foreground uppercase"
+                className="block font-mono text-label tracking-wider text-muted-foreground uppercase"
               >
                 Message
               </label>
@@ -424,7 +435,7 @@ export function ContactSection() {
             ) : null}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <p className="font-mono text-[11px] text-muted-foreground">
+              <p className="font-mono text-label text-muted-foreground">
                 Validated with Zod · Delivered via Nodemailer SMTP
               </p>
               <Magnetic>
@@ -433,7 +444,7 @@ export function ContactSection() {
                   size="lg"
                   disabled={submitState.kind === "submitting"}
                   data-cursor="SEND"
-                  className="h-12 rounded-full bg-highlight px-7 font-mono text-xs font-semibold tracking-[0.14em] text-highlight-foreground uppercase hover:bg-highlight/90"
+                  className="h-12 rounded-full bg-highlight px-7 font-mono text-xs font-semibold tracking-label text-highlight-foreground uppercase hover:bg-highlight/90"
                 >
                   <span>
                     {submitState.kind === "submitting"

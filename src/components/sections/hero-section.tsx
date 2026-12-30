@@ -47,7 +47,6 @@ const HeroScene = dynamic(
 );
 
 const SEQUENCE_WORDS = ["DESIGN.", "DEVELOP.", "BUILD.", "INNOVATE."] as const;
-
 const HEADING_LINES = [["Software"], ["Developer"]] as const;
 
 const TECH_TICKER = [
@@ -63,18 +62,15 @@ const TECH_TICKER = [
   "Microservices",
   "PostgreSQL",
   "Sequelize",
-  "Figma · Git · GitHub",
+  "Figma · Git · Docker",
 ] as const;
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headingWrapRef = useRef<HTMLDivElement>(null);
-  const copyWrapRef = useRef<HTMLDivElement>(null);
+  const mascotWrapRef = useRef<HTMLDivElement>(null);
   const sceneWrapRef = useRef<HTMLDivElement>(null);
-  const terminalWrapRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const floaterARef = useRef<HTMLDivElement>(null);
-  const floaterBRef = useRef<HTMLDivElement>(null);
 
   const { scrollToTarget, reducedMotion } = useSmoothScroll();
   const [wordIndex, setWordIndex] = useState(0);
@@ -100,7 +96,7 @@ export function HeroSection() {
     return () => window.clearInterval(interval);
   }, [reducedMotion]);
 
-  // Choreographed GSAP ScrollTrigger exit sequence
+  // Subtle GPU-friendly scroll transition out of Hero
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
 
@@ -110,22 +106,22 @@ export function HeroSection() {
           trigger: sectionRef.current,
           start: "top top",
           end: "bottom top",
-          scrub: 0.6,
+          scrub: 0.5,
         },
       });
 
       if (headingWrapRef.current) {
         tl.to(
           headingWrapRef.current,
-          { scale: 0.9, yPercent: -10, opacity: 0.55, ease: "none" },
+          { scale: 0.94, yPercent: -6, opacity: 0.65, ease: "none" },
           0,
         );
       }
 
-      if (copyWrapRef.current) {
+      if (mascotWrapRef.current) {
         tl.to(
-          copyWrapRef.current,
-          { yPercent: -18, opacity: 0.35, ease: "none" },
+          mascotWrapRef.current,
+          { yPercent: 8, scale: 0.95, ease: "none" },
           0,
         );
       }
@@ -133,44 +129,13 @@ export function HeroSection() {
       if (sceneWrapRef.current) {
         tl.to(
           sceneWrapRef.current,
-          {
-            xPercent: 10,
-            yPercent: 18,
-            rotation: 16,
-            scale: 0.84,
-            opacity: 0.35,
-            ease: "none",
-          },
-          0,
-        );
-      }
-
-      if (terminalWrapRef.current) {
-        tl.to(
-          terminalWrapRef.current,
-          { yPercent: -12, scale: 0.96, ease: "none" },
-          0,
-        );
-      }
-
-      if (floaterARef.current) {
-        tl.to(
-          floaterARef.current,
-          { y: -90, x: -30, opacity: 0, ease: "none" },
-          0,
-        );
-      }
-
-      if (floaterBRef.current) {
-        tl.to(
-          floaterBRef.current,
-          { y: -65, x: 35, opacity: 0, ease: "none" },
+          { rotation: 14, scale: 0.9, opacity: 0.3, ease: "none" },
           0,
         );
       }
 
       if (glowRef.current) {
-        tl.to(glowRef.current, { opacity: 0.15, scale: 1.15, ease: "none" }, 0);
+        tl.to(glowRef.current, { opacity: 0.25, ease: "none" }, 0);
       }
     }, sectionRef);
 
@@ -184,8 +149,8 @@ export function HeroSection() {
     const rect = sectionRef.current.getBoundingClientRect();
     const nx = (event.clientX - rect.left) / rect.width - 0.5;
     const ny = (event.clientY - rect.top) / rect.height - 0.5;
-    px.set(nx * -22);
-    py.set(ny * -18);
+    px.set(nx * -16);
+    py.set(ny * -12);
   };
 
   const handleResumeClick = () => {
@@ -201,122 +166,103 @@ export function HeroSection() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      id="hero"
-      onPointerMove={handlePointerMove}
-      className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip border-b border-border bg-background pt-12"
-    >
-      {/* Subtle drifting architectural grid */}
-      <div
-        aria-hidden="true"
-        className="animate-grid-drift bg-tech-grid pointer-events-none absolute inset-0"
-      />
-
-      {/* Theme-aware focal glow */}
-      <div
-        ref={glowRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 55% 45% at 76% 36%, var(--hero-glow-a), transparent 68%), radial-gradient(ellipse 42% 36% at 62% 20%, var(--hero-glow-b), transparent 70%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="bg-noise-subtle pointer-events-none absolute inset-0"
-      />
-
-      <Container
-        size="wide"
-        className="relative z-10 flex flex-1 flex-col justify-center py-12 sm:py-16 lg:py-20"
+    <>
+      {/* Primary Above-the-Fold Hero Stage */}
+      <section
+        ref={sectionRef}
+        id="hero"
+        onPointerMove={handlePointerMove}
+        className="bg-tech-grid animate-grid-drift relative flex min-h-dvh scroll-mt-nav flex-col justify-between overflow-x-clip border-b border-border bg-background pt-nav"
       >
-        {/* Top identity rail */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5"
+        <div
+          ref={glowRef}
+          aria-hidden="true"
+          className="bg-hero-glow pointer-events-none absolute inset-0"
+        />
+        <div
+          aria-hidden="true"
+          className="bg-noise-subtle pointer-events-none absolute inset-0"
+        />
+
+        <Container
+          size="wide"
+          className="relative z-10 flex flex-1 flex-col justify-center py-6 sm:py-8 lg:py-10"
         >
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase">
-            <span className="text-highlight">Beyond The Interface</span>
-            <span aria-hidden="true" className="text-border">
-              {"//"}
-            </span>
-            <span className="text-muted-foreground">
-              {siteConfig.profession}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {siteConfig.availabilityConfirmed &&
-            siteConfig.availabilityLabel ? (
-              <span className="inline-flex items-center gap-2 rounded-full border border-highlight/35 bg-highlight/10 px-3 py-1 font-mono text-[11px] text-highlight">
-                <span className="size-1.5 rounded-full bg-highlight" />
-                {siteConfig.availabilityLabel}
+          {/* Compact Top Identity Rail */}
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-3.5"
+          >
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-label tracking-eyebrow uppercase">
+              <span className="text-highlight">Beyond The Interface</span>
+              <span aria-hidden="true" className="text-border">
+                {"//"}
               </span>
-            ) : (
-              <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-foreground uppercase">
-                <span className="text-muted-foreground">Focus:</span>
-                <span className="relative inline-flex h-5 min-w-[6.3rem] items-center overflow-hidden text-highlight">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={SEQUENCE_WORDS[wordIndex]}
-                      initial={reducedMotion ? false : { y: 12, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={reducedMotion ? undefined : { y: -12, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      {SEQUENCE_WORDS[wordIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-              </div>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Main 12-col hero composition */}
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left: Identity, Word-by-Word Reveal Heading, Magnetic CTAs */}
-          <div className="space-y-8 lg:col-span-8">
-            <div
-              ref={headingWrapRef}
-              className="origin-left space-y-3 will-change-transform"
-            >
-              <motion.p
-                initial={reducedMotion ? false : { opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-2.5 font-heading text-lg font-medium tracking-tight text-foreground sm:text-xl"
-              >
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-px w-8 bg-highlight"
-                />
-                <span>{siteConfig.name}</span>
-              </motion.p>
-
-              <h1 className="text-display-hero font-heading font-semibold text-foreground">
-                <span className="block">Driven by Curiosity.</span>
-
-                <span className="block bg-gradient-to-r from-primary via-accent to-highlight bg-clip-text text-transparent">
-                  Defined by Code.
-                </span>
-              </h1>
+              <span className="text-muted-foreground">{siteConfig.profession}</span>
             </div>
 
-            <div ref={copyWrapRef} className="space-y-6 will-change-transform">
+            <div className="inline-flex items-center gap-2 font-mono text-label tracking-meta text-foreground uppercase">
+              <span className="text-muted-foreground">Focus:</span>
+              <span className="relative inline-flex h-5 min-w-track-word items-center overflow-hidden text-highlight">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={SEQUENCE_WORDS[wordIndex]}
+                    initial={reducedMotion ? false : { y: 10, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={reducedMotion ? undefined : { y: -10, opacity: 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {SEQUENCE_WORDS[wordIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Balanced Two-Column Above-the-Fold Grid */}
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left: Identity, H1 Headline, Supporting Copy, CTAs */}
+            <div
+              ref={headingWrapRef}
+              className="space-y-5 will-change-transform lg:col-span-7"
+            >
+              <motion.div
+                initial={reducedMotion ? false : { opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-2"
+              >
+                <p className="inline-flex items-center gap-2.5 font-heading text-base font-medium tracking-tight text-foreground sm:text-lg">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-px w-7 bg-highlight"
+                  />
+                  <span>{siteConfig.name}</span>
+                </p>
+
+                <h1 className="text-display-hero font-heading font-semibold text-foreground">
+                  <span className="block">Driven by Curiosity.</span>
+
+                  <span className="block bg-gradient-to-r from-primary via-accent to-highlight bg-clip-text text-transparent">
+                    Defined by Code.
+                  </span>
+                </h1>
+                {/* <p className="font-mono text-xs leading-relaxed text-highlight/90 sm:text-sm">
+                  {siteConfig.profession}
+                </p> */}
+              </motion.div>
+
               <motion.p
-                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.65,
-                  delay: 0.36,
+                  duration: 0.55,
+                  delay: 0.28,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+                className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg"
               >
                 I&apos;m a Software Developer passionate about building modern,
                 scalable web applications. I enjoy working across the
@@ -325,24 +271,27 @@ export function HeroSection() {
                 learning, exploring, and improving.
               </motion.p>
 
-              {/* Magnetic CTAs + Socials */}
+              {/* Primary CTAs */}
               <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.6,
-                  delay: 0.45,
+                  duration: 0.55,
+                  delay: 0.36,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="space-y-4"
+                className="space-y-3 pt-1"
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <Magnetic>
                     <Button
                       size="lg"
                       data-cursor="PROJECTS"
-                      onClick={() => scrollToTarget("#projects")}
-                      className="h-12 rounded-full bg-highlight px-6 font-mono text-xs font-semibold tracking-[0.14em] text-highlight-foreground uppercase hover:bg-highlight/90"
+                      onClick={() => {
+                        window.history.pushState(null, "", "/#projects");
+                        scrollToTarget("#projects");
+                      }}
+                      className="h-11 rounded-full bg-highlight px-6 font-mono text-xs font-semibold tracking-label text-highlight-foreground uppercase hover:bg-highlight/90"
                     >
                       <span>View Projects</span>
                       <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -353,8 +302,11 @@ export function HeroSection() {
                     <Button
                       size="lg"
                       variant="outline"
-                      onClick={() => scrollToTarget("#contact")}
-                      className="h-12 rounded-full border-border bg-card/85 px-6 font-mono text-xs tracking-[0.14em] text-foreground uppercase hover:border-highlight/60 hover:text-highlight"
+                      onClick={() => {
+                        window.history.pushState(null, "", "/#contact");
+                        scrollToTarget("#contact");
+                      }}
+                      className="h-11 rounded-full border-border bg-card/85 px-6 font-mono text-xs tracking-label text-foreground uppercase hover:border-highlight/60 hover:text-highlight"
                     >
                       <span>Contact Me</span>
                     </Button>
@@ -363,7 +315,7 @@ export function HeroSection() {
                   <button
                     type="button"
                     onClick={handleResumeClick}
-                    className="inline-flex h-12 items-center gap-1.5 rounded-full px-3 font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase transition-colors hover:text-highlight"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 font-mono text-xs tracking-ui text-muted-foreground uppercase transition-colors hover:text-highlight"
                   >
                     <Download className="size-3.5" aria-hidden="true" />
                     <span>Resume</span>
@@ -377,7 +329,7 @@ export function HeroSection() {
                   </p>
                 ) : null}
 
-                <div className="flex flex-wrap items-center gap-5 pt-1 font-mono text-xs text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-5 font-mono text-xs text-muted-foreground">
                   {githubLink?.href ? (
                     <a
                       href={githubLink.href}
@@ -402,7 +354,7 @@ export function HeroSection() {
                         className="size-3.5 text-muted-foreground"
                         aria-hidden="true"
                       />
-                      <span>GitHub (Add URL)</span>
+                      <span>GitHub</span>
                     </button>
                   )}
 
@@ -430,110 +382,142 @@ export function HeroSection() {
                         className="size-1.5 rounded-full bg-accent"
                         aria-hidden="true"
                       />
-                      <span>LinkedIn (Add URL)</span>
+                      <span>LinkedIn</span>
                     </button>
                   )}
                 </div>
-
-                <div className="max-w-[460px] pt-3">
-                  <DeveloperTerminal />
-                </div>
               </motion.div>
             </div>
-          </div>
 
-          {/* Right: Custom Developer Mascot + Centered Ambient 3D Ring + Balanced Floating Snippets */}
-          <div className="relative flex flex-col items-center justify-center lg:col-span-4">
-            {/* Ambient 3D ring centered behind the mascot card */}
-            <div
-              ref={sceneWrapRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/3 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 opacity-50 will-change-transform sm:h-[460px] sm:w-[460px]"
-            >
-              <HeroScene reducedMotion={reducedMotion} />
-            </div>
+            {/* Right: Prominently Framed Mascot with Centered Ambient 3D Ring */}
+            <div className="relative flex flex-col items-center justify-center lg:col-span-5">
+              <div
+                ref={sceneWrapRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 size-scene-sm -translate-x-1/2 -translate-y-1/2 opacity-45 will-change-transform sm:size-scene"
+              >
+                <HeroScene reducedMotion={reducedMotion} />
+              </div>
 
-            {/* Floating code snippet A (positioned clear of mascot face) */}
-            <motion.div
-              ref={floaterARef}
-              style={{ x: smoothX, y: smoothY }}
-              aria-hidden="true"
-              className="animate-float-slow shadow-editorial pointer-events-none absolute -top-10 left-0 z-20 hidden rounded-lg border border-border bg-card/95 px-3 py-1.5 font-mono text-[10px] leading-snug backdrop-blur-sm xl:block"
-            >
-              <span className="text-primary">const</span>{" "}
-              <span className="text-foreground">role</span>{" "}
-              <span className="text-muted-foreground">= </span>
-              <span className="text-highlight">&quot;Software Dev&quot;</span>
-            </motion.div>
+              <motion.div
+                style={{ x: smoothX, y: smoothY }}
+                aria-hidden="true"
+                className="animate-float-slow shadow-editorial pointer-events-none absolute -top-2 left-0 z-20 hidden rounded-lg border border-border bg-card/95 px-3 py-1.5 font-mono text-micro leading-snug backdrop-blur-sm xl:block"
+              >
+                <span className="text-primary">const</span>{" "}
+                <span className="text-foreground">role</span>{" "}
+                <span className="text-muted-foreground">= </span>
+                <span className="text-highlight">&quot;Software Dev&quot;</span>
+              </motion.div>
 
-            {/* Floating code snippet B (positioned clear of bubble & edge) */}
-            <motion.div
-              ref={floaterBRef}
-              style={{ x: smoothY, y: smoothX }}
-              aria-hidden="true"
-              className="animate-float-delayed shadow-editorial pointer-events-none absolute -right-2 bottom-20 z-20 hidden rounded-lg border border-border bg-card/95 px-3 py-1.5 font-mono text-[10px] leading-snug backdrop-blur-sm xl:block"
-            >
-              <span className="text-highlight">●</span>{" "}
-              <span className="text-foreground">Invocreto · Current</span>
-            </motion.div>
+              <motion.div
+                style={{ x: smoothY, y: smoothX }}
+                aria-hidden="true"
+                className="animate-float-delayed shadow-editorial pointer-events-none absolute right-0 bottom-16 z-20 hidden rounded-lg border border-border bg-card/95 px-3 py-1.5 font-mono text-micro leading-snug backdrop-blur-sm xl:block"
+              >
+                <span className="text-highlight">●</span>{" "}
+                <span className="text-foreground">Invocreto · Current</span>
+              </motion.div>
 
-            <div
-              ref={terminalWrapRef}
-              className="relative z-10 w-full will-change-transform"
-            >
-              <DeveloperMascot
-                pose="waving"
-                size="hero"
-                priority
-                bubble="Software Developer at SharpSuite · Building Invocreto."
-              />
+              <div
+                ref={mascotWrapRef}
+                className="relative z-10 w-full will-change-transform"
+              >
+                <DeveloperMascot
+                  pose="waving"
+                  size="hero"
+                  priority
+                  bubble="Software Developer at SharpSuite · Building Invocreto."
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </Container>
-
-      {/* Bottom tech strip + animated scroll indicator */}
-      <div className="relative z-10 border-t border-border bg-surface/85 backdrop-blur-sm">
-        <Container
-          size="wide"
-          className="flex items-center justify-between gap-6 py-4"
-        >
-          <div className="relative flex-1 overflow-hidden">
-            <div className="animate-marquee flex w-max items-center gap-8 font-mono text-xs tracking-[0.14em] whitespace-nowrap text-muted-foreground uppercase">
-              {[...TECH_TICKER, ...TECH_TICKER].map((item, idx) => (
-                <span
-                  key={`${item}-${idx}`}
-                  className="inline-flex items-center gap-8"
-                >
-                  <span>{item}</span>
-                  <span aria-hidden="true" className="text-highlight/70">
-                    ✦
-                  </span>
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => scrollToTarget("#about")}
-            className="hidden shrink-0 items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-foreground uppercase transition-colors hover:text-highlight sm:inline-flex"
-          >
-            <span>Scroll</span>
-            <motion.span
-              animate={reducedMotion ? undefined : { y: [0, 4, 0] }}
-              transition={{
-                duration: 1.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="inline-flex"
-            >
-              <ArrowDown className="size-3.5" aria-hidden="true" />
-            </motion.span>
-          </button>
         </Container>
-      </div>
-    </section>
+
+        {/* Bottom Tech Marquee + Scroll Cue */}
+        <div className="relative z-10 border-t border-border bg-surface/85 backdrop-blur-sm">
+          <Container
+            size="wide"
+            className="flex items-center justify-between gap-6 py-3.5"
+          >
+            <div className="relative flex-1 overflow-hidden">
+              <div className="animate-marquee flex w-max items-center gap-8 font-mono text-xs tracking-label whitespace-nowrap text-muted-foreground uppercase">
+                {[...TECH_TICKER, ...TECH_TICKER].map((item, idx) => (
+                  <span
+                    key={`${item}-${idx}`}
+                    className="inline-flex items-center gap-8"
+                  >
+                    <span>{item}</span>
+                    <span aria-hidden="true" className="text-highlight/70">
+                      ✦
+                    </span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollToTarget("#about")}
+              className="hidden shrink-0 items-center gap-2 font-mono text-label tracking-eyebrow text-foreground uppercase transition-colors hover:text-highlight sm:inline-flex"
+            >
+              <span>Scroll</span>
+              <motion.span
+                animate={reducedMotion ? undefined : { y: [0, 4, 0] }}
+                transition={{
+                  duration: 1.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="inline-flex"
+              >
+                <ArrowDown className="size-3.5" aria-hidden="true" />
+              </motion.span>
+            </button>
+          </Container>
+        </div>
+      </section>
+
+      {/* Secondary Developer Terminal Strip (below fold so Hero stays uncluttered) */}
+      <section
+        aria-label="Interactive developer terminal"
+        className="border-b border-border bg-surface/60 py-10 sm:py-12"
+      >
+        <Container size="wide">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="space-y-2 lg:col-span-5">
+              <p className="font-mono text-label tracking-eyebrow text-highlight uppercase">
+                Interactive CLI
+              </p>
+              <h2 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+                Explore my profile via terminal.
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Run commands like{" "}
+                <code className="rounded bg-card px-1.5 py-0.5 font-mono text-xs text-foreground">
+                  whoami
+                </code>
+                ,{" "}
+                <code className="rounded bg-card px-1.5 py-0.5 font-mono text-xs text-foreground">
+                  stack
+                </code>
+                ,{" "}
+                <code className="rounded bg-card px-1.5 py-0.5 font-mono text-xs text-foreground">
+                  projects
+                </code>
+                , or{" "}
+                <code className="rounded bg-card px-1.5 py-0.5 font-mono text-xs text-foreground">
+                  awards
+                </code>
+                .
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <DeveloperTerminal />
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

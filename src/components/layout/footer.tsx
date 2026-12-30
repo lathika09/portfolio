@@ -31,7 +31,7 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <LKLogoMark size={38} />
-              <p className="font-mono text-xs tracking-[0.2em] text-highlight uppercase">
+              <p className="font-mono text-xs tracking-chapter text-highlight uppercase">
                 Beyond The Interface
               </p>
             </div>

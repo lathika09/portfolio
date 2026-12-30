@@ -178,7 +178,7 @@ export function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative border-b border-border bg-surface py-24 transition-colors sm:py-28 lg:py-36"
+      className="relative scroll-mt-nav border-b border-border bg-surface py-20 transition-colors sm:py-28 lg:py-32"
     >
       <Container size="wide" className="space-y-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -200,7 +200,7 @@ export function AboutSection() {
               ref={blueprintRef}
               className="shadow-editorial bg-tech-grid-fine relative overflow-hidden rounded-2xl border border-border bg-card/90 p-6 will-change-transform"
             >
-              <div className="mb-5 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+              <div className="mb-5 flex items-center justify-between font-mono text-label text-muted-foreground">
                 <span>SYSTEM_STACK.MAP</span>
                 <span className="text-highlight">FRONTEND ⇄ FULL STACK</span>
               </div>
@@ -229,7 +229,7 @@ export function AboutSection() {
                         <p className="font-heading text-sm font-semibold text-foreground">
                           {layer.label}
                         </p>
-                        <p className="truncate font-mono text-[11px] text-muted-foreground">
+                        <p className="truncate font-mono text-label text-muted-foreground">
                           {layer.meta}
                         </p>
                       </div>
@@ -245,13 +245,13 @@ export function AboutSection() {
             <div className="space-y-8">
               <p
                 ref={statementRef}
-                className="font-heading text-2xl leading-[1.28] font-medium tracking-tight text-foreground sm:text-3xl lg:text-[2.15rem]"
+                className="font-heading text-2xl leading-snug font-medium tracking-tight text-foreground sm:text-3xl lg:text-editorial"
               >
                 {STORY_HIGHLIGHT_WORDS.map((word, idx) => (
                   <span
                     key={`${word}-${idx}`}
                     data-word
-                    className="mr-[0.28em] inline-block"
+                    className="mr-2 inline-block"
                   >
                     {word}
                   </span>
@@ -283,7 +283,7 @@ export function AboutSection() {
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-highlight uppercase">
+                      <div className="inline-flex items-center gap-2 font-mono text-label tracking-label text-highlight uppercase">
                         <GraduationCap
                           className="size-3.5"
                           aria-hidden="true"
@@ -291,7 +291,7 @@ export function AboutSection() {
                         <span>Education</span>
                       </div>
                       {edu.id === "mca-sterling" ? (
-                        <span className="rounded-full border border-highlight/40 bg-highlight/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-highlight">
+                        <span className="rounded-full border border-highlight/40 bg-highlight/10 px-2.5 py-0.5 font-mono text-micro font-semibold text-highlight">
                           8.92 CGPA
                         </span>
                       ) : null}
@@ -316,7 +316,7 @@ export function AboutSection() {
         <div className="space-y-8 border-t border-border/80 pt-16">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="space-y-2">
-              <p className="font-mono text-xs tracking-[0.2em] text-highlight uppercase">
+              <p className="font-mono text-xs tracking-chapter text-highlight uppercase">
                 Timeline
               </p>
               <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -359,7 +359,7 @@ export function AboutSection() {
             {/* Progressive SVG drawing path */}
             <svg
               aria-hidden="true"
-              className="pointer-events-none absolute top-2 bottom-2 left-2.5 h-[calc(100%-16px)] w-2 overflow-visible sm:left-3.5"
+              className="pointer-events-none absolute top-2 bottom-2 left-2.5 h-full w-2 overflow-visible sm:left-3.5"
               viewBox="0 0 2 100"
               preserveAspectRatio="none"
             >
@@ -427,7 +427,7 @@ export function AboutSection() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute top-6 -left-[25px] flex size-4 items-center justify-center rounded-full border-2 bg-background transition-all duration-300 sm:-left-[37px]",
+                        "absolute top-6 -left-6 flex size-4 items-center justify-center rounded-full border-2 bg-background transition-all duration-300 sm:-left-9",
                         isActive ? "scale-110" : "scale-90 opacity-50",
                         item.kind === "achievement"
                           ? "border-highlight"

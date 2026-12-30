@@ -30,7 +30,7 @@ export function EditorialSectionHeader({
     >
       <div
         className={cn(
-          "inline-flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase",
+          "inline-flex items-center gap-3 font-mono text-xs tracking-chapter uppercase",
           align === "center" && "justify-center",
         )}
       >

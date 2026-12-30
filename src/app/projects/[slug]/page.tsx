@@ -85,7 +85,7 @@ export default async function ProjectDetailPage({
             </Button>
 
             <span
-              className="rounded-full border px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase"
+              className="rounded-full border px-3 py-1 font-mono text-xs tracking-label uppercase"
               style={{
                 borderColor: `color-mix(in srgb, ${project.accentHex} 50%, #252d3d)`,
                 color: project.accentHex,
@@ -156,7 +156,7 @@ export default async function ProjectDetailPage({
           {/* Metadata Rail */}
           <dl className="grid gap-6 rounded-2xl border border-border bg-card/85 p-6 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-1">
-              <dt className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+              <dt className="font-mono text-label tracking-label text-muted-foreground uppercase">
                 Role
               </dt>
               <dd className="text-sm font-medium text-foreground">
@@ -164,7 +164,7 @@ export default async function ProjectDetailPage({
               </dd>
             </div>
             <div className="space-y-1">
-              <dt className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+              <dt className="font-mono text-label tracking-label text-muted-foreground uppercase">
                 Platform
               </dt>
               <dd className="text-sm font-medium text-foreground">
@@ -172,7 +172,7 @@ export default async function ProjectDetailPage({
               </dd>
             </div>
             <div className="space-y-1">
-              <dt className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+              <dt className="font-mono text-label tracking-label text-muted-foreground uppercase">
                 Timeline
               </dt>
               <dd className="text-sm font-medium text-foreground">
@@ -182,7 +182,7 @@ export default async function ProjectDetailPage({
               </dd>
             </div>
             <div className="space-y-1">
-              <dt className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+              <dt className="font-mono text-label tracking-label text-muted-foreground uppercase">
                 Status
               </dt>
               <dd className="text-sm font-medium text-highlight">
@@ -198,10 +198,10 @@ export default async function ProjectDetailPage({
         {/* Interactive Visual Preview */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-mono text-xs tracking-[0.18em] text-highlight uppercase">
+            <h2 className="font-mono text-xs tracking-eyebrow text-highlight uppercase">
               Interface Preview
             </h2>
-            <p className="font-mono text-[11px] text-muted-foreground">
+            <p className="font-mono text-label text-muted-foreground">
               Interactive product mockup · Replace with live screenshots when
               uploaded
             </p>
@@ -212,7 +212,7 @@ export default async function ProjectDetailPage({
         {/* Overview / Problem / Solution */}
         <div className="grid gap-12 lg:grid-cols-12">
           <section className="space-y-4 lg:col-span-5">
-            <h2 className="font-mono text-xs tracking-[0.18em] text-highlight uppercase">
+            <h2 className="font-mono text-xs tracking-eyebrow text-highlight uppercase">
               01 // Overview
             </h2>
             <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">
@@ -222,7 +222,7 @@ export default async function ProjectDetailPage({
 
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
             <section className="space-y-3 rounded-2xl border border-border bg-card/80 p-6">
-              <h2 className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
+              <h2 className="font-mono text-xs tracking-meta text-accent uppercase">
                 The Problem
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -231,7 +231,7 @@ export default async function ProjectDetailPage({
             </section>
 
             <section className="space-y-3 rounded-2xl border border-border bg-card/80 p-6">
-              <h2 className="font-mono text-xs tracking-[0.16em] text-highlight uppercase">
+              <h2 className="font-mono text-xs tracking-meta text-highlight uppercase">
                 The Solution
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -289,7 +289,7 @@ export default async function ProjectDetailPage({
         <section className="space-y-8 rounded-2xl border border-border bg-surface p-6 sm:p-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">
-              <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-highlight uppercase">
+              <p className="inline-flex items-center gap-2 font-mono text-xs tracking-eyebrow text-highlight uppercase">
                 <Layers className="size-3.5" aria-hidden="true" />
                 <span>System Architecture</span>
               </p>
@@ -323,7 +323,7 @@ export default async function ProjectDetailPage({
                       : "border-accent/40",
                 )}
               >
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="font-mono text-label text-muted-foreground">
                   LAYER 0{idx + 1}
                 </span>
                 <div className="space-y-1">
@@ -377,7 +377,7 @@ export default async function ProjectDetailPage({
               className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-highlight/50"
             >
               <div className="space-y-1">
-                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+                <p className="inline-flex items-center gap-1.5 font-mono text-label tracking-wider text-muted-foreground uppercase">
                   <ArrowLeft className="size-3" aria-hidden="true" />
                   <span>Previous</span>
                 </p>
@@ -397,7 +397,7 @@ export default async function ProjectDetailPage({
               className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 text-right transition-colors hover:border-highlight/50 sm:flex-row-reverse"
             >
               <div className="space-y-1">
-                <p className="inline-flex items-center justify-end gap-1.5 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+                <p className="inline-flex items-center justify-end gap-1.5 font-mono text-label tracking-wider text-muted-foreground uppercase">
                   <span>Next</span>
                   <ArrowRight className="size-3" aria-hidden="true" />
                 </p>

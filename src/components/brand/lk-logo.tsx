@@ -84,7 +84,7 @@ export function LKLogo({
         <span className="font-heading text-sm font-semibold tracking-tight text-foreground">
           {name}
         </span>
-        <span className="mt-1 hidden font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase sm:block">
+        <span className="mt-1 hidden font-mono text-micro tracking-label text-muted-foreground uppercase sm:block">
           {subtitle}
         </span>
       </span>

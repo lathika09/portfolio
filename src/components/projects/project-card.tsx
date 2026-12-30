@@ -37,7 +37,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
           <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
             <Link
               href={`/projects/${project.slug}`}
-              className="inline-flex items-start gap-1.5 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+              className="stretched-link inline-flex items-start gap-1.5 focus-visible:outline-none"
             >
               <span>{project.title}</span>
               <ArrowUpRight

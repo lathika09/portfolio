@@ -84,8 +84,8 @@ export function Navbar() {
     setMobileOpen(false);
     if (isHome) {
       event.preventDefault();
+      window.history.pushState(null, "", href);
       scrollToTarget(`#${sectionId}`);
-      window.history.replaceState(null, "", href);
     }
   };
 
@@ -100,7 +100,7 @@ export function Navbar() {
     >
       <Container
         size="wide"
-        className="flex h-[72px] items-center justify-between gap-4"
+        className="flex h-nav items-center justify-between gap-4"
       >
         <Link
           href="/"
@@ -180,7 +180,7 @@ export function Navbar() {
       {/* Hairline scroll progress bar */}
       <div
         aria-hidden="true"
-        className="pointer-events-none h-[2px] w-full bg-transparent"
+        className="pointer-events-none h-0.5 w-full bg-transparent"
       >
         <div
           className="h-full origin-left bg-gradient-to-r from-primary via-accent to-highlight transition-transform duration-150 ease-out"

@@ -112,7 +112,7 @@ export function CustomCursor() {
         {label ? (
           <span
             style={{ color: "var(--cursor-pill-ink)" }}
-            className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+            className="font-mono text-micro font-semibold tracking-label uppercase"
           >
             {label}
           </span>

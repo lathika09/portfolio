@@ -17,9 +17,9 @@ export interface DeveloperMascotProps {
 }
 
 /**
- * Displays Lathika Kotian's custom developer mascot illustration (`1223 × 1286`).
- * Framed with a matching deep-obsidian studio mat so the RGB cutout looks crisp
- * and intentional with zero awkward letterbox bars in both Dark and Light themes.
+ * Displays Lathika Kotian's custom developer mascot illustration (`1223 x 1286`).
+ * Framed using semantic theme tokens with exact portrait aspect ratio so it fits
+ * cleanly above the fold with zero awkward cropping in Dark and Light themes.
  */
 export function DeveloperMascot({
   pose,
@@ -37,31 +37,30 @@ export function DeveloperMascot({
     return (
       <div
         className={cn(
-          "relative mx-auto flex w-full max-w-[380px] flex-col items-center gap-4 sm:max-w-[420px]",
+          "relative mx-auto flex w-full max-w-xs flex-col items-center gap-3 sm:max-w-sm lg:max-w-mascot-hero",
           className,
         )}
       >
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.95, y: 16 }}
+          initial={reducedMotion ? false : { opacity: 0, scale: 0.95, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.72, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
           whileHover={reducedMotion ? undefined : { y: -4 }}
-          className="shadow-editorial group relative w-full overflow-hidden rounded-[2rem] border border-border bg-[#030408] p-2 transition-colors hover:border-highlight/60"
+          className="shadow-editorial group relative w-full overflow-hidden rounded-frame border border-border bg-black p-2 transition-colors hover:border-highlight/60"
         >
-          {/* Subtle top violet/mint ambient rim */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-primary/20 via-accent/10 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary/20 via-accent/10 to-transparent"
           />
 
-          <div className="relative aspect-[1223/1286] w-full overflow-hidden rounded-[1.5rem] bg-[#000000]">
+          <div className="relative aspect-mascot w-full overflow-hidden rounded-screen bg-black">
             <Image
               src={config.assetPath}
               alt={config.alt}
               fill
               priority={priority}
-              sizes="(max-width: 640px) 380px, 420px"
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
+              sizes="(max-width: 640px) 320px, (max-width: 1024px) 384px, 368px"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
           </div>
         </motion.div>
@@ -70,14 +69,14 @@ export function DeveloperMascot({
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.34 }}
-            className="shadow-editorial inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-card/95 px-4 py-2 text-center backdrop-blur-md"
+            transition={{ duration: 0.45, delay: 0.3 }}
+            className="shadow-editorial inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-card/95 px-4 py-1.5 text-center backdrop-blur-md"
           >
             <span
               aria-hidden="true"
               className="size-2 shrink-0 rounded-full bg-highlight"
             />
-            <p className="font-mono text-[11px] font-medium text-foreground">
+            <p className="font-mono text-label font-medium text-foreground">
               {displayBubble}
             </p>
           </motion.div>
@@ -88,10 +87,10 @@ export function DeveloperMascot({
 
   const dimensions =
     size === "lg"
-      ? "h-28 w-[6.6rem] sm:h-32 sm:w-[7.6rem]"
+      ? "h-28 w-26 sm:h-32 sm:w-30"
       : size === "sm"
-        ? "h-16 w-[3.8rem] sm:h-[4.25rem] sm:w-16"
-        : "h-22 w-[5.2rem] sm:h-24 sm:w-[5.7rem]";
+        ? "h-16 w-15 sm:h-mascot-sm sm:w-16"
+        : "h-22 w-20 sm:h-24 sm:w-22";
 
   return (
     <div
@@ -112,7 +111,7 @@ export function DeveloperMascot({
           scale: { duration: 0.42 },
         }}
         className={cn(
-          "shadow-editorial relative shrink-0 overflow-hidden rounded-2xl border border-border bg-[#000000]",
+          "shadow-editorial relative shrink-0 overflow-hidden rounded-2xl border border-border bg-black",
           dimensions,
         )}
       >
@@ -131,7 +130,7 @@ export function DeveloperMascot({
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="shadow-editorial relative max-w-[240px] rounded-2xl rounded-bl-sm border border-border bg-card/95 px-4 py-2.5 backdrop-blur-sm"
+          className="shadow-editorial relative max-w-bubble rounded-2xl rounded-bl-sm border border-border bg-card/95 px-4 py-2.5 backdrop-blur-sm"
         >
           <p className="text-xs leading-snug font-medium text-foreground">
             {displayBubble}

@@ -139,16 +139,16 @@ export function DeveloperTerminal({ className }: { className?: string }) {
       <div className="flex items-center justify-between border-b border-border bg-card/90 px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="size-2.5 rounded-full bg-[#ef4444]/80" />
-            <span className="size-2.5 rounded-full bg-[#f59e0b]/80" />
+            <span className="size-2.5 rounded-full bg-destructive/80" />
+            <span className="size-2.5 rounded-full bg-amber-500/80" />
             <span className="size-2.5 rounded-full bg-highlight/85" />
           </span>
-          <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+          <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-label text-muted-foreground">
             <Terminal className="size-3 text-highlight" aria-hidden="true" />
             <span>lathika@portfolio:~</span>
           </span>
         </div>
-        <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+        <span className="font-mono text-micro tracking-widest text-muted-foreground uppercase">
           Interactive
         </span>
       </div>
@@ -215,7 +215,7 @@ export function DeveloperTerminal({ className }: { className?: string }) {
                 e.stopPropagation();
                 execute(cmd);
               }}
-              className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-highlight/60 hover:text-highlight"
+              className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-micro text-muted-foreground transition-colors hover:border-highlight/60 hover:text-highlight"
             >
               {cmd}
             </button>

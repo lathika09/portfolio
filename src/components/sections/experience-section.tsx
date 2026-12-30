@@ -60,7 +60,7 @@ export function ExperienceSection() {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative border-b border-border bg-surface py-24 transition-colors sm:py-28 lg:py-32"
+      className="relative scroll-mt-nav border-b border-border bg-surface py-20 transition-colors sm:py-28 lg:py-32"
     >
       <Container size="wide" className="space-y-12">
         <EditorialSectionHeader
@@ -92,7 +92,7 @@ export function ExperienceSection() {
             {/* Single employer timeline node */}
             <span
               aria-hidden="true"
-              className="absolute top-10 -left-[25px] flex size-4 items-center justify-center rounded-full border-2 border-highlight bg-background sm:-left-[35px]"
+              className="absolute top-10 -left-6 flex size-4 items-center justify-center rounded-full border-2 border-highlight bg-background sm:-left-8.5"
             >
               <span className="size-1.5 rounded-full bg-highlight" />
             </span>
@@ -100,7 +100,7 @@ export function ExperienceSection() {
             {/* Single Company Header */}
             <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:items-start">
               <div className="space-y-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/35 bg-highlight/10 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-highlight uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/35 bg-highlight/10 px-3 py-1 font-mono text-label font-medium tracking-label text-highlight uppercase">
                   <Building2 className="size-3.5" aria-hidden="true" />
                   <span>Sole Employer</span>
                 </span>
@@ -154,7 +154,7 @@ export function ExperienceSection() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute top-7 -left-[21px] flex size-3 items-center justify-center rounded-full border-2 bg-card sm:-left-[29px]",
+                        "absolute top-7 -left-5 flex size-3 items-center justify-center rounded-full border-2 bg-card sm:-left-7",
                         role.isCurrent ? "border-highlight" : "border-accent",
                       )}
                     >
@@ -166,7 +166,7 @@ export function ExperienceSection() {
                     <div className="grid gap-6 lg:grid-cols-12">
                       {/* Left: Role & Project Header */}
                       <div className="space-y-4 lg:col-span-5">
-                        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] uppercase">
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-micro tracking-label uppercase">
                           <span
                             className={cn(
                               "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium",
@@ -220,14 +220,14 @@ export function ExperienceSection() {
                         </p>
 
                         <div className="space-y-2">
-                          <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                          <p className="font-mono text-micro tracking-label text-muted-foreground uppercase">
                             {project.techStackHeading ?? "Technologies"}
                           </p>
                           <ul className="flex flex-wrap gap-1.5">
                             {project.techStack.map((tech) => (
                               <li
                                 key={tech}
-                                className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-foreground"
+                                className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-label text-foreground"
                               >
                                 {tech}
                               </li>
@@ -239,7 +239,7 @@ export function ExperienceSection() {
                           <Button
                             asChild
                             size="sm"
-                            className="rounded-full bg-highlight px-4 font-mono text-[11px] font-semibold tracking-wider text-highlight-foreground uppercase hover:bg-highlight/90"
+                            className="rounded-full bg-highlight px-4 font-mono text-label font-semibold tracking-wider text-highlight-foreground uppercase hover:bg-highlight/90"
                           >
                             <Link href={`/projects/${project.slug}`}>
                               <span>View Project</span>
@@ -255,7 +255,7 @@ export function ExperienceSection() {
                               asChild
                               size="sm"
                               variant="outline"
-                              className="rounded-full font-mono text-[11px] tracking-wider uppercase"
+                              className="rounded-full font-mono text-label tracking-wider uppercase"
                             >
                               <a
                                 href={project.liveUrl}
@@ -275,7 +275,7 @@ export function ExperienceSection() {
 
                       {/* Right: Confirmed Responsibilities */}
                       <div className="space-y-3 border-t border-border/80 pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
-                        <p className="font-mono text-[11px] tracking-[0.14em] text-foreground uppercase">
+                        <p className="font-mono text-label tracking-label text-foreground uppercase">
                           {project.contributionHeading ?? "My Responsibilities"}
                         </p>
                         <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
@@ -293,7 +293,7 @@ export function ExperienceSection() {
                           ))}
                         </ul>
                         {project.note ? (
-                          <p className="font-mono text-[11px] leading-relaxed text-muted-foreground/85">
+                          <p className="font-mono text-label leading-relaxed text-muted-foreground/85">
                             Note: {project.note}
                           </p>
                         ) : null}

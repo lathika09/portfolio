@@ -95,7 +95,7 @@ export function ProjectsSection() {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative overflow-x-clip border-b border-border bg-background transition-colors"
+      className="relative scroll-mt-nav overflow-x-clip border-b border-border bg-background transition-colors"
     >
       {/* Header */}
       <div className="py-20 sm:py-24">
@@ -136,7 +136,7 @@ export function ProjectsSection() {
         <Container size="wide" className="space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-highlight uppercase">
+              <p className="inline-flex items-center gap-2 font-mono text-xs tracking-eyebrow text-highlight uppercase">
                 <Building2 className="size-3.5" aria-hidden="true" />
                 <span>A. Professional Projects</span>
               </p>
@@ -170,12 +170,12 @@ export function ProjectsSection() {
 
                   <div className="flex flex-1 flex-col gap-5 p-6 sm:p-8">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+                      <span className="font-mono text-label tracking-label text-muted-foreground uppercase">
                         {project.classificationLabel}
                       </span>
                       <span
                         className={cn(
-                          "rounded-full border px-3 py-0.5 font-mono text-[10px] font-medium uppercase",
+                          "rounded-full border px-3 py-0.5 font-mono text-micro font-medium uppercase",
                           isCurrent
                             ? "border-highlight/40 bg-highlight/10 text-highlight"
                             : "border-accent/35 bg-accent/10 text-accent",
@@ -256,7 +256,7 @@ export function ProjectsSection() {
           className="flex flex-wrap items-end justify-between gap-4"
         >
           <div className="space-y-1.5">
-            <p className="font-mono text-xs tracking-[0.18em] text-accent uppercase">
+            <p className="font-mono text-xs tracking-eyebrow text-accent uppercase">
               B. Personal Projects
             </p>
             <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -273,7 +273,7 @@ export function ProjectsSection() {
       {!reducedMotion && personalProjects.length > 0 ? (
         <div
           ref={pinRef}
-          className="relative hidden min-h-[100dvh] flex-col justify-center overflow-hidden border-t border-border bg-surface/35 lg:flex"
+          className="relative hidden min-h-dvh flex-col justify-center overflow-hidden border-t border-border bg-surface/35 lg:flex"
         >
           <div
             ref={trackRef}
@@ -283,17 +283,17 @@ export function ProjectsSection() {
             {personalProjects.map((project) => (
               <article
                 key={project.slug}
-                className="relative flex h-[calc(100dvh-148px)] min-h-[540px] w-screen shrink-0 items-center overflow-hidden px-8 xl:px-14"
+                className="relative flex h-project-panel min-h-135 w-screen shrink-0 items-center overflow-hidden px-8 xl:px-14"
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-[0.09]"
+                  className="pointer-events-none absolute inset-0 opacity-10"
                   style={{
                     background: `radial-gradient(ellipse 46% 52% at 68% 50%, ${project.accentHex}, transparent 72%)`,
                   }}
                 />
 
-                <div className="relative z-10 mx-auto grid w-full max-w-[82rem] items-center gap-12 lg:grid-cols-12">
+                <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-12">
                   <div className="space-y-6 lg:col-span-5">
                     <div className="flex items-center gap-4">
                       <span
@@ -302,7 +302,7 @@ export function ProjectsSection() {
                       >
                         {project.index}
                       </span>
-                      <div className="space-y-0.5 font-mono text-[11px] tracking-[0.16em] uppercase">
+                      <div className="space-y-0.5 font-mono text-label tracking-meta uppercase">
                         <p className="text-foreground">
                           {project.categoryLabel}
                         </p>
@@ -339,7 +339,7 @@ export function ProjectsSection() {
                       <Button
                         asChild
                         data-cursor="OPEN"
-                        className="h-11 rounded-full bg-highlight px-6 font-mono text-xs font-semibold tracking-[0.14em] text-highlight-foreground uppercase hover:bg-highlight/90"
+                        className="h-11 rounded-full bg-highlight px-6 font-mono text-xs font-semibold tracking-label text-highlight-foreground uppercase hover:bg-highlight/90"
                       >
                         <Link href={`/projects/${project.slug}`}>
                           <span>View Project</span>
@@ -362,7 +362,7 @@ export function ProjectsSection() {
             ))}
           </div>
 
-          <div className="relative z-20 mx-auto flex w-full max-w-[82rem] items-center justify-between gap-6 px-8 pt-6 pb-8 xl:px-14">
+          <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-8 pt-6 pb-8 xl:px-14">
             <div className="flex items-center gap-3 font-mono text-xs">
               <span className="text-highlight">
                 {String(activeSlide + 1).padStart(2, "0")}
@@ -393,7 +393,7 @@ export function ProjectsSection() {
               ))}
             </div>
 
-            <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
+            <span className="font-mono text-micro tracking-eyebrow text-muted-foreground uppercase">
               Keep scrolling →
             </span>
           </div>

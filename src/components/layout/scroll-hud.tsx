@@ -66,7 +66,7 @@ export function ScrollHud() {
       aria-label="Section progress navigation"
       className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
     >
-      <div className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground">
+      <div className="font-mono text-micro tracking-meta text-muted-foreground">
         {Math.round(progress * 100)
           .toString()
           .padStart(2, "0")}
@@ -86,7 +86,7 @@ export function ScrollHud() {
             >
               <span
                 className={cn(
-                  "font-mono text-[10px] tracking-[0.14em] uppercase transition-all",
+                  "font-mono text-micro tracking-label uppercase transition-all",
                   isCurrent
                     ? "translate-x-0 text-highlight opacity-100"
                     : "translate-x-1 text-muted-foreground opacity-0 group-hover:translate-x-0 group-hover:opacity-100",

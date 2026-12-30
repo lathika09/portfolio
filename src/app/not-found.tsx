@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <section className="bg-tech-grid-fine flex min-h-[75dvh] items-center bg-background pt-28 pb-20">
+    <section className="bg-tech-grid-fine flex min-h-screen items-center bg-background pt-28 pb-20">
       <Container size="narrow" className="space-y-8 text-center">
-        <p className="font-mono text-xs tracking-[0.22em] text-highlight uppercase">
+        <p className="font-mono text-xs tracking-wide-code text-highlight uppercase">
           Error 404 // Route Not Found
         </p>
         <h1 className="text-display-hero font-heading font-semibold text-foreground">

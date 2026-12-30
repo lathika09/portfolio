@@ -22,7 +22,7 @@ export function AchievementsSection() {
   return (
     <section
       id="achievements"
-      className="bg-tech-grid-fine relative overflow-x-clip border-b border-border bg-background py-24 transition-colors sm:py-28 lg:py-32"
+      className="bg-tech-grid-fine relative scroll-mt-nav overflow-x-clip border-b border-border bg-background py-20 transition-colors sm:py-28 lg:py-32"
     >
       <Container size="wide" className="space-y-14">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -68,7 +68,7 @@ export function AchievementsSection() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <p className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase">
+                  <p className="font-mono text-label tracking-meta text-accent uppercase">
                     {item.subtitle}
                   </p>
                   <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">

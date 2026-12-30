@@ -94,7 +94,7 @@ export function SkillsSection() {
     <section
       ref={sectionRef}
       id="skills"
-      className="bg-tech-grid-fine relative overflow-x-clip border-b border-border bg-background py-24 transition-colors sm:py-28 lg:py-36"
+      className="bg-tech-grid-fine relative scroll-mt-nav overflow-x-clip border-b border-border bg-background py-20 transition-colors sm:py-28 lg:py-32"
     >
       <Container size="wide" className="space-y-14">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -224,7 +224,7 @@ export function SkillsSection() {
                     className={cn(
                       "flex items-center justify-center gap-2.5 rounded-xl border bg-background px-4 py-2.5 transition-all",
                       isSelectedGroup
-                        ? "scale-[1.03] shadow-sm"
+                        ? "scale-105 shadow-sm"
                         : "border-border opacity-85 hover:opacity-100",
                     )}
                     style={
@@ -236,7 +236,7 @@ export function SkillsSection() {
                       style={{ color: meta.accent }}
                       aria-hidden="true"
                     />
-                    <span className="font-mono text-xs font-medium tracking-[0.12em] text-foreground uppercase">
+                    <span className="font-mono text-xs font-medium tracking-ui text-foreground uppercase">
                       {meta.shortLabel}
                     </span>
                   </button>
@@ -301,18 +301,18 @@ export function SkillsSection() {
 
                     {isConnected ? (
                       <span
-                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase"
+                        className="inline-flex items-center gap-1 font-mono text-micro tracking-wider uppercase"
                         style={{ color: meta.accent }}
                       >
                         <Link2 className="size-3" aria-hidden="true" />
                         <span>Linked</span>
                       </span>
                     ) : skill.note ? (
-                      <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground uppercase">
+                      <span className="rounded border border-border px-1.5 py-0.5 font-mono text-micro text-muted-foreground uppercase">
                         {skill.note}
                       </span>
                     ) : (
-                      <span className="font-mono text-[10px] text-muted-foreground uppercase">
+                      <span className="font-mono text-micro text-muted-foreground uppercase">
                         {meta.shortLabel}
                       </span>
                     )}
@@ -322,7 +322,7 @@ export function SkillsSection() {
                     <p className="font-heading text-lg font-semibold text-foreground">
                       {skill.name}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 font-mono text-label text-muted-foreground">
                       {skill.role}
                     </p>
                   </div>
@@ -343,7 +343,7 @@ export function SkillsSection() {
             >
               <div className="flex items-center justify-between gap-2 border-b border-border/80 pb-4">
                 <span
-                  className="font-mono text-xs tracking-[0.16em] uppercase"
+                  className="font-mono text-xs tracking-meta uppercase"
                   style={{
                     color: skillCategoryMeta[selectedSkill.category].accent,
                   }}
@@ -362,7 +362,7 @@ export function SkillsSection() {
                     {selectedSkill.name}
                   </h3>
                   {selectedSkill.note ? (
-                    <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground uppercase">
+                    <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-micro text-muted-foreground uppercase">
                       {selectedSkill.note}
                     </span>
                   ) : null}
@@ -377,7 +377,7 @@ export function SkillsSection() {
               </p>
 
               <div className="space-y-2.5">
-                <p className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+                <p className="flex items-center gap-1.5 font-mono text-label tracking-label text-muted-foreground uppercase">
                   <GitBranch className="size-3.5" aria-hidden="true" />
                   <span>Connected stack</span>
                 </p>
@@ -408,7 +408,7 @@ export function SkillsSection() {
               </div>
 
               <div className="space-y-2.5 border-t border-border/80 pt-4">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+                <p className="font-mono text-label tracking-label text-muted-foreground uppercase">
                   Used in
                 </p>
                 {selectedSkill.relatedProjects.length > 0 ? (

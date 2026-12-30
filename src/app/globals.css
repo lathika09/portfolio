@@ -169,10 +169,48 @@
   --font-heading: var(--font-display);
   --font-mono: var(--font-code);
 
-  --radius-sm: var(--radius-sm);
-  --radius-md: var(--radius-md);
-  --radius-lg: var(--radius-lg);
-  --radius-xl: var(--radius-xl);
+  /* Spacing & sizing tokens */
+  --spacing-nav: 4.5rem;
+  --spacing-mascot-hero: 23rem;
+  --spacing-mascot-sm: 4.25rem;
+  --spacing-scene: 26rem;
+  --spacing-scene-sm: 21rem;
+  --spacing-phone: 14.5rem;
+  --spacing-phone-sm: 9.75rem;
+  --spacing-bubble: 15rem;
+  --spacing-terminal: 28rem;
+  --spacing-track-word: 6.3rem;
+  --spacing-project-panel: calc(100dvh - 9.25rem);
+
+  /* Typography scale tokens */
+  --text-nano: 0.5625rem;
+  --text-micro: 0.625rem;
+  --text-label: 0.6875rem;
+  --text-editorial: 2.15rem;
+
+  /* Letter-spacing tokens */
+  --tracking-ui: 0.12em;
+  --tracking-label: 0.14em;
+  --tracking-meta: 0.16em;
+  --tracking-eyebrow: 0.18em;
+  --tracking-chapter: 0.2em;
+  --tracking-wide-code: 0.22em;
+
+  /* Radii tokens */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-screen: 1.5rem;
+  --radius-device: 1.75rem;
+  --radius-frame: 2rem;
+
+  /* Aspect ratios */
+  --aspect-mascot: 1223 / 1286;
+
+  /* Shadows */
+  --shadow-node-glow: 0 0 16px #7c3aed;
 }
 
 @layer base {
@@ -254,6 +292,40 @@
 
 .shadow-editorial {
   box-shadow: var(--surface-shadow);
+}
+
+.stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bg-hero-glow {
+  background-image:
+    radial-gradient(
+      ellipse 55% 45% at 76% 36%,
+      var(--hero-glow-a),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 42% 36% at 62% 20%,
+      var(--hero-glow-b),
+      transparent 70%
+    );
+}
+
+.bg-contact-glow {
+  background-image:
+    radial-gradient(
+      ellipse 55% 50% at 50% 8%,
+      var(--contact-glow-a),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 45% at 18% 82%,
+      var(--contact-glow-b),
+      transparent 70%
+    );
 }
 
 .bg-noise-subtle {

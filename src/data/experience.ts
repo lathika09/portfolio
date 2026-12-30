@@ -167,24 +167,23 @@ export const socialLinks: SocialLink[] = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    handle: "[Add LinkedIn URL]",
+    handle: "linkedin.com/in/lathika-kotian",
     platform: "linkedin",
-    href: null,
+    href: 'https://www.linkedin.com/in/lathika-kotian-1aa641223/',
   },
   {
     id: "github",
     label: "GitHub",
-    handle: "[Add GitHub URL]",
+    handle: "github.com/lathika09",
     platform: "github",
-    href: null,
+    href: 'https://github.com/lathika09',
   },
 ];
 
 export const siteConfig: SiteConfig = {
   name: "Lathika Kotian",
   shortName: "LK",
-  profession:
-    "Full Stack Development · Microservices Architecture",
+  profession: "Full Stack Development · Microservices Architecture",
   title: "Lathika Kotian — Software Developer",
   description:
     "I'm a Software Developer focused on building modern, responsive, and user-friendly web applications. Working with Angular, Next.js, Express.js, RabbitMQ, PostgreSQL, and microservices-based architectures.",
