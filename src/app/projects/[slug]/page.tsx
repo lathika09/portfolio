@@ -110,7 +110,7 @@ export default async function ProjectDetailPage({
                 <Button
                   asChild
                   size="lg"
-                  className="rounded-full bg-highlight font-mono text-xs font-semibold tracking-wider text-[#090B12] uppercase hover:bg-highlight/90"
+                  className="rounded-full bg-highlight font-mono text-xs font-semibold tracking-wider text-highlight-foreground uppercase hover:bg-highlight/90"
                 >
                   <a
                     href={project.liveUrl}
@@ -185,8 +185,8 @@ export default async function ProjectDetailPage({
               <dt className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
                 Status
               </dt>
-              <dd className="text-sm font-medium text-highlight capitalize">
-                {project.status}
+              <dd className="text-sm font-medium text-highlight">
+                {project.statusLabel}
               </dd>
             </div>
           </dl>
@@ -245,7 +245,7 @@ export default async function ProjectDetailPage({
         <div className="grid gap-10 border-t border-border pt-14 md:grid-cols-2">
           <section className="space-y-5">
             <h2 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
-              My Contribution
+              {project.contributionHeading ?? "My Contribution"}
             </h2>
             <ul className="space-y-3">
               {project.contribution.map((item) => (
@@ -294,7 +294,7 @@ export default async function ProjectDetailPage({
                 <span>System Architecture</span>
               </p>
               <h2 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
-                Layers &amp; Technology Stack
+                {project.techStackHeading ?? "Layers & Technology Stack"}
               </h2>
             </div>
 

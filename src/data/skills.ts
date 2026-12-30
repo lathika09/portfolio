@@ -5,28 +5,35 @@ export const skillCategoryMeta: Record<
   { label: string; shortLabel: string; accent: string; summary: string }
 > = {
   frontend: {
-    label: "Frontend Engineering",
+    label: "Frontend Development",
     shortLabel: "Frontend",
-    accent: "#3B82F6",
+    accent: "#60A5FA",
     summary: "Crafting responsive, accessible, interactive user interfaces.",
   },
   backend: {
-    label: "Backend & Programming",
-    shortLabel: "Backend",
-    accent: "#7C3AED",
+    label: "Backend & API Integration",
+    shortLabel: "Backend & API",
+    accent: "#A78BFA",
     summary: "Application logic, API integration, and server-side thinking.",
   },
+  architecture: {
+    label: "Architecture & Development Concepts",
+    shortLabel: "Architecture",
+    accent: "#38BDF8",
+    summary:
+      "Practical project exposure and basic familiarity with service-based backends.",
+  },
   database: {
-    label: "Databases",
-    shortLabel: "Database",
+    label: "Databases & ORM",
+    shortLabel: "Databases",
     accent: "#3FFFA3",
-    summary: "Structured relational schemas and flexible document storage.",
+    summary: "Structured relational schemas, ORM access, and document storage.",
   },
   tools: {
-    label: "Developer Tooling",
-    shortLabel: "Tools",
+    label: "Tools & Design",
+    shortLabel: "Tools & Design",
     accent: "#94A3B8",
-    summary: "Version control, debugging, API testing, and containerization.",
+    summary: "UI design in Figma, version control, API testing, and tooling.",
   },
 };
 
@@ -60,7 +67,7 @@ export const skills: Skill[] = [
     description:
       "Core ES6+ programming powering interactive interfaces, asynchronous API calls, and dynamic web apps.",
     relatedProjects: ["VolunteerConnect", "LatZio", "IndiaCorporates"],
-    connections: ["html", "react", "nextjs", "apis"],
+    connections: ["html", "react", "nextjs", "api-comm"],
   },
   {
     id: "react",
@@ -70,7 +77,7 @@ export const skills: Skill[] = [
     description:
       "Modular component design, state management, role-based UI flows, and reusable design systems.",
     relatedProjects: ["VolunteerConnect"],
-    connections: ["javascript", "nextjs", "tailwind", "apis"],
+    connections: ["javascript", "nextjs", "tailwind", "api-comm"],
   },
   {
     id: "nextjs",
@@ -78,9 +85,9 @@ export const skills: Skill[] = [
     category: "frontend",
     role: "App Router Framework",
     description:
-      "Server/client rendering architecture, dynamic routes, SEO metadata, and optimized web delivery.",
-    relatedProjects: ["Portfolio"],
-    connections: ["react", "tailwind", "apis", "postgresql"],
+      "Server/client rendering architecture, dynamic routes, SEO metadata, and responsive frontend delivery.",
+    relatedProjects: ["IndiaCorporates", "Portfolio"],
+    connections: ["react", "tailwind", "api-comm", "postgresql"],
   },
   {
     id: "angular",
@@ -99,7 +106,7 @@ export const skills: Skill[] = [
     category: "frontend",
     role: "Utility-First Styling",
     description:
-      "Rapid, consistent UI engineering with design tokens, responsive breakpoints, and clean dark-mode themes.",
+      "Rapid, consistent UI engineering with design tokens, responsive breakpoints, and clean dark/light themes.",
     relatedProjects: ["VolunteerConnect", "Portfolio"],
     connections: ["css", "react", "nextjs"],
   },
@@ -111,9 +118,9 @@ export const skills: Skill[] = [
     category: "backend",
     role: "Application & Script Engineering",
     description:
-      "Structured backend logic, record management applications, and internship problem-solving projects.",
-    relatedProjects: ["Library Management System", "CodeClause"],
-    connections: ["apis", "mysql", "postgresql"],
+      "Structured backend logic, record management applications, and foundational programming workflows.",
+    relatedProjects: ["Library Management System"],
+    connections: ["api-comm", "mysql", "postgresql"],
   },
   {
     id: "java",
@@ -123,7 +130,7 @@ export const skills: Skill[] = [
     description:
       "Strong OOP fundamentals, structured programming patterns, and Android/application-layer comprehension.",
     relatedProjects: ["MediWise"],
-    connections: ["apis", "mysql"],
+    connections: ["api-comm", "mysql"],
   },
   {
     id: "apis",
@@ -131,28 +138,73 @@ export const skills: Skill[] = [
     category: "backend",
     role: "Full-Stack Integration",
     description:
-      "Connecting frontend interfaces with REST APIs, structured JSON payloads, validation, and authentication flows.",
+      "Connecting frontend interfaces with REST APIs, structured JSON payloads, validation, and data flows.",
     relatedProjects: ["VolunteerConnect", "RestEZ", "MediWise"],
     connections: [
       "javascript",
       "react",
-      "python",
+      "api-comm",
+      "microservices",
       "postgresql",
-      "mongodb",
       "postman",
     ],
   },
 
-  // Database
+  // Architecture & Development Concepts (explicitly framed as practical exposure / basic familiarity)
+  {
+    id: "microservices",
+    name: "Microservices Architecture",
+    category: "architecture",
+    role: "Practical Project Exposure",
+    note: "Basic Familiarity",
+    description:
+      "Practical project exposure and basic familiarity from working on Invocreto at SharpSuite — understanding how a frontend communicates with a microservices-based backend.",
+    relatedProjects: ["Invocreto"],
+    connections: ["service-arch", "api-comm", "apis"],
+  },
+  {
+    id: "api-comm",
+    name: "Frontend–Backend API Communication",
+    category: "architecture",
+    role: "Integration Concept",
+    description:
+      "Understanding how frontend applications communicate with backend services and APIs using structured request/response flows.",
+    relatedProjects: ["Invocreto", "VolunteerConnect", "RestEZ"],
+    connections: ["microservices", "apis", "react", "nextjs", "postman"],
+  },
+  {
+    id: "service-arch",
+    name: "Service-Based Architecture",
+    category: "architecture",
+    role: "Architectural Concept",
+    note: "Familiarity",
+    description:
+      "Conceptual understanding of how modern web applications separate responsibilities across distinct backend services.",
+    relatedProjects: ["Invocreto (Exposure)"],
+    connections: ["microservices", "api-comm", "docker"],
+  },
+
+  // Database & ORM
   {
     id: "postgresql",
     name: "PostgreSQL",
     category: "database",
     role: "Relational Data Modeling",
     description:
-      "Normalized relational tables, foreign-key relationships, and role/activity tracking queries.",
-    relatedProjects: ["VolunteerConnect"],
-    connections: ["apis", "python", "nextjs"],
+      "Normalized relational tables, foreign-key relationships, and structured query concepts.",
+    relatedProjects: ["VolunteerConnect", "IndiaCorporates (Project Stack)"],
+    connections: ["sequelize", "apis", "python", "nextjs"],
+  },
+  {
+    id: "sequelize",
+    name: "Sequelize",
+    category: "database",
+    role: "Relational ORM",
+    note: "Project Stack",
+    description:
+      "ORM used alongside PostgreSQL in the IndiaCorporates project at SharpSuite (distinct from my individual frontend focus).",
+    relatedProjects: ["IndiaCorporates (Project Stack)"],
+    connections: ["postgresql", "apis"],
   },
   {
     id: "mysql",
@@ -175,7 +227,17 @@ export const skills: Skill[] = [
     connections: ["apis", "javascript"],
   },
 
-  // Tools
+  // Tools & Design
+  {
+    id: "figma",
+    name: "Figma",
+    category: "tools",
+    role: "UI/UX Design & Handoff",
+    description:
+      "Designing website UI layouts from scratch (IndiaCorporates) and translating Figma designs into responsive frontend interfaces (Invocreto & IndiaCorporates).",
+    relatedProjects: ["IndiaCorporates", "Invocreto"],
+    connections: ["html", "css", "nextjs", "react"],
+  },
   {
     id: "git",
     name: "Git",
@@ -204,7 +266,7 @@ export const skills: Skill[] = [
     description:
       "Inspecting HTTP requests, validating response schemas, and debugging backend endpoints.",
     relatedProjects: ["VolunteerConnect", "RestEZ"],
-    connections: ["apis", "vscode"],
+    connections: ["apis", "api-comm", "vscode"],
   },
   {
     id: "docker",
@@ -214,13 +276,14 @@ export const skills: Skill[] = [
     description:
       "Reproducible development environments and foundational container workflows for full-stack apps.",
     relatedProjects: [],
-    connections: ["git", "postgresql", "mongodb"],
+    connections: ["git", "service-arch", "postgresql", "mongodb"],
   },
 ];
 
 export const skillCategories: SkillCategory[] = [
   "frontend",
   "backend",
+  "architecture",
   "database",
   "tools",
 ];

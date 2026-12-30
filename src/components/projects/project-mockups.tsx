@@ -30,7 +30,7 @@ function BrowserFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl border border-border bg-[#0c111c] shadow-2xl shadow-black/50">
+    <div className="shadow-editorial relative w-full overflow-hidden rounded-2xl border border-border bg-chrome transition-colors">
       <div className="flex items-center justify-between border-b border-border bg-card/90 px-4 py-2.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="size-2.5 rounded-full bg-border" />
@@ -66,7 +66,7 @@ function PhoneFrame({
   return (
     <div
       className={cn(
-        "relative flex w-full max-w-[232px] flex-col overflow-hidden rounded-[1.75rem] border border-border bg-[#0b101b] p-3 shadow-2xl shadow-black/60",
+        "shadow-editorial relative flex w-full max-w-[232px] flex-col overflow-hidden rounded-[1.75rem] border border-border bg-device p-3 transition-colors",
         className,
       )}
     >
@@ -114,7 +114,7 @@ function VolunteerConnectMockup({ accent }: { accent: string }) {
               className={cn(
                 "rounded-md px-2.5 py-1 uppercase transition-colors",
                 role === "volunteer"
-                  ? "bg-highlight font-semibold text-[#090B12]"
+                  ? "bg-highlight font-semibold text-highlight-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -126,7 +126,7 @@ function VolunteerConnectMockup({ accent }: { accent: string }) {
               className={cn(
                 "rounded-md px-2.5 py-1 uppercase transition-colors",
                 role === "ngo"
-                  ? "bg-highlight font-semibold text-[#090B12]"
+                  ? "bg-highlight font-semibold text-highlight-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -200,10 +200,10 @@ function IndiaCorporatesMockup({ accent }: { accent: string }) {
 
           <div className="rounded-xl border border-accent/25 bg-accent/[0.08] p-4">
             <p className="font-mono text-[10px] tracking-wider text-accent uppercase">
-              Sharpsuite Internship
+              SharpSuite · Previous Project
             </p>
             <p className="mt-1 font-heading text-base font-semibold text-foreground">
-              Responsive Public Website
+              Home · About · Services · Tools
             </p>
             <div className="mt-3 grid grid-cols-3 gap-2">
               {["Tools", "Services", "Pages"].map((block) => (
@@ -263,7 +263,7 @@ function IndiaCorporatesMockup({ accent }: { accent: string }) {
 
 function RestEZMockup({ accent }: { accent: string }) {
   return (
-    <div className="bg-tech-grid-fine flex items-center justify-center gap-4 rounded-2xl border border-border bg-[#0c111c] p-6 sm:gap-6 sm:p-8">
+    <div className="bg-tech-grid-fine shadow-editorial flex items-center justify-center gap-4 rounded-2xl border border-border bg-chrome p-6 transition-colors sm:gap-6 sm:p-8">
       <PhoneFrame accent={accent} title="RestEZ Map">
         <div className="bg-tech-grid-fine relative h-32 overflow-hidden rounded-xl border border-primary/30 bg-surface p-2">
           <div className="absolute top-5 left-6 flex items-center gap-1 rounded-full border border-highlight/50 bg-background px-2 py-0.5 font-mono text-[9px] text-highlight">
@@ -321,7 +321,7 @@ function RestEZMockup({ accent }: { accent: string }) {
 
 function MediWiseMockup({ accent }: { accent: string }) {
   return (
-    <div className="bg-tech-grid-fine flex items-center justify-center gap-4 rounded-2xl border border-border bg-[#0c111c] p-6 sm:gap-6 sm:p-8">
+    <div className="bg-tech-grid-fine shadow-editorial flex items-center justify-center gap-4 rounded-2xl border border-border bg-chrome p-6 transition-colors sm:gap-6 sm:p-8">
       <PhoneFrame accent={accent} title="Patient View">
         <div className="flex items-center gap-2 rounded-xl border border-sky-400/30 bg-sky-400/10 p-2.5">
           <Calendar className="size-4 text-sky-400" aria-hidden="true" />
@@ -459,6 +459,54 @@ function LibraryMockup({ accent }: { accent: string }) {
   );
 }
 
+function InvoCretoMockup({ accent }: { accent: string }) {
+  return (
+    <BrowserFrame url="invocreto.com" accent={accent}>
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-3">
+          <div className="space-y-0.5">
+            <p className="font-mono text-[10px] tracking-[0.14em] text-highlight uppercase">
+              Software Developer · Current Project
+            </p>
+            <p className="font-heading text-sm font-semibold text-foreground">
+              Invocreto — Invoicing &amp; Business Software
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/35 bg-highlight/10 px-2.5 py-1 font-mono text-[10px] text-highlight uppercase">
+            <span className="size-1.5 rounded-full bg-highlight" />
+            Current
+          </span>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            { label: "UI & Frontend", value: "From Figma" },
+            { label: "Company", value: "SharpSuite" },
+            { label: "Exposure", value: "Microservices" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl border border-border bg-card p-3.5"
+            >
+              <p className="font-mono text-[10px] text-muted-foreground uppercase">
+                {item.label}
+              </p>
+              <p className="mt-1 truncate font-heading text-sm font-semibold text-foreground">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-xl border border-highlight/25 bg-highlight/[0.06] p-3.5 font-mono text-[11px] text-muted-foreground">
+          Built UI from Figma · API integration · Microservices backend
+          exposure.
+        </div>
+      </div>
+    </BrowserFrame>
+  );
+}
+
 export function ProjectMockup({
   type,
   accent,
@@ -467,6 +515,8 @@ export function ProjectMockup({
   accent: string;
 }) {
   switch (type) {
+    case "invocreto":
+      return <InvoCretoMockup accent={accent} />;
     case "volunteerconnect":
       return <VolunteerConnectMockup accent={accent} />;
     case "indiacorporates":

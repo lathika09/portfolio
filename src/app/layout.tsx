@@ -6,7 +6,9 @@ import { CustomCursor } from "@/components/layout/custom-cursor";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/layout/motion-provider";
 import { Navbar } from "@/components/layout/navbar";
+import { ScrollHud } from "@/components/layout/scroll-hud";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
+import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/data/experience";
 import { getSiteUrl } from "@/lib/utils";
 import "./globals.css";
@@ -28,6 +30,20 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem("lk-theme");
+    var resolved = stored === "light" || stored === "dark" ? stored : "dark";
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.style.colorScheme = resolved;
+  } catch (e) {
+    document.documentElement.dataset.theme = "dark";
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -67,33 +83,41 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#090B12",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <a
           href="#main-content"
-          className="sr-only fixed top-4 left-4 z-50 rounded-md bg-highlight px-4 py-2 font-mono text-xs font-semibold text-[#090B12] focus:not-sr-only focus:outline-none"
+          className="sr-only fixed top-4 left-4 z-50 rounded-md bg-highlight px-4 py-2 font-mono text-xs font-semibold text-highlight-foreground focus:not-sr-only focus:outline-none"
         >
           Skip to main content
         </a>
 
-        <MotionProvider>
-          <SmoothScrollProvider>
-            <CustomCursor />
-            <Navbar />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </SmoothScrollProvider>
-        </MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            <SmoothScrollProvider>
+              <CustomCursor />
+              <Navbar />
+              <ScrollHud />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+            </SmoothScrollProvider>
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

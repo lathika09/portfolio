@@ -11,9 +11,11 @@ import {
   Send,
 } from "lucide-react";
 
+import { DeveloperMascot } from "@/components/brand/developer-mascot";
 import { Container } from "@/components/layout/container";
 import { useSmoothScroll } from "@/components/layout/smooth-scroll-provider";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/ui/magnetic";
 import { siteConfig } from "@/data/experience";
 import { contactFormSchema } from "@/lib/validations";
 
@@ -23,6 +25,12 @@ type SubmitState =
   | { kind: "success"; message: string }
   | { kind: "info"; message: string }
   | { kind: "error"; message: string };
+
+const ENDING_LINES = [
+  { text: "LET'S BUILD", highlight: false },
+  { text: "SOMETHING", highlight: false },
+  { text: "GREAT.", highlight: true },
+] as const;
 
 export function ContactSection() {
   const { reducedMotion } = useSmoothScroll();
@@ -122,44 +130,67 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-tech-grid relative overflow-x-clip bg-surface py-24 sm:py-32 lg:py-36"
+      className="bg-tech-grid relative overflow-x-clip bg-surface py-24 transition-colors sm:py-32 lg:py-36"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_10%,rgba(63,255,163,0.08),transparent_70%),radial-gradient(ellipse_45%_45%_at_18%_80%,rgba(124,58,237,0.12),transparent_70%)]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 55% 50% at 50% 8%, var(--contact-glow-a), transparent 70%), radial-gradient(ellipse 45% 45% at 18% 82%, var(--contact-glow-b), transparent 70%)",
+        }}
       />
 
       <Container size="wide" className="relative z-10 space-y-16">
-        {/* Giant editorial headline */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-6"
-        >
+        {/* Cinematic kinetic typography reveal */}
+        <div className="space-y-6">
           <div className="inline-flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase">
-            <span className="text-highlight">05</span>
+            <span className="text-highlight">06</span>
             <span aria-hidden="true" className="h-px w-8 bg-border" />
             <span className="text-muted-foreground">Start a conversation</span>
           </div>
 
           <h2 className="text-display-contact font-heading font-semibold text-foreground uppercase">
-            <span className="block">Have an idea?</span>
-            <span className="block text-highlight">Let&apos;s build it.</span>
+            {ENDING_LINES.map((line, idx) => (
+              <span key={line.text} className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={reducedMotion ? false : { y: "105%", opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: 0.72,
+                    delay: idx * 0.1,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className={
+                    line.highlight
+                      ? "inline-block text-highlight"
+                      : "inline-block"
+                  }
+                >
+                  {line.text}
+                </motion.span>
+              </span>
+            ))}
           </h2>
-        </motion.div>
+        </div>
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Direct channels */}
           <div className="space-y-6 lg:col-span-5">
             <p className="max-w-md text-base leading-relaxed text-muted-foreground">
               Open to conversations about Frontend Developer and Full Stack
-              Developer opportunities, collaborations, and interesting software
+              Developer opportunities, collaborations, and meaningful software
               projects.
             </p>
 
-            <div className="divide-y divide-border rounded-2xl border border-border bg-card/85">
+            <DeveloperMascot
+              pose="welcoming"
+              bubble="Let's chat about your next role or product idea!"
+              size="sm"
+            />
+
+            <div className="shadow-editorial divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
               {siteConfig.socialLinks.map((link) => {
                 if (link.href) {
                   return (
@@ -173,7 +204,7 @@ export function ContactSection() {
                           : "noopener noreferrer"
                       }
                       data-cursor="OPEN"
-                      className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-surface/80"
+                      className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-surface"
                     >
                       <div>
                         <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
@@ -200,12 +231,12 @@ export function ContactSection() {
                       <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
                         {link.label}
                       </p>
-                      <p className="mt-1 font-mono text-xs text-muted-foreground/80">
+                      <p className="mt-1 font-mono text-xs text-muted-foreground/85">
                         {link.handle}
                       </p>
                     </div>
                     <Mail
-                      className="size-4 text-muted-foreground/50"
+                      className="size-4 text-muted-foreground/60"
                       aria-hidden="true"
                     />
                   </div>
@@ -215,7 +246,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleResume}
-                className="group flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-surface/80"
+                className="group flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-surface"
               >
                 <div>
                   <p className="font-mono text-[11px] tracking-[0.16em] text-highlight uppercase">
@@ -242,11 +273,11 @@ export function ContactSection() {
             ) : null}
           </div>
 
-          {/* Interactive validated form wired to POST /api/contact */}
+          {/* Interactive validated form */}
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-5 rounded-2xl border border-border bg-card/90 p-6 sm:p-8 lg:col-span-7"
+            className="shadow-editorial space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:col-span-7"
           >
             <div className="flex items-center justify-between border-b border-border/80 pb-4">
               <p className="font-mono text-xs tracking-[0.16em] text-foreground uppercase">
@@ -273,7 +304,7 @@ export function ContactSection() {
                   placeholder="Your name"
                   autoComplete="name"
                   aria-invalid={Boolean(fieldErrors.name?.length)}
-                  className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/60 focus:border-highlight focus:outline-none"
+                  className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/65 focus:border-highlight focus:outline-none"
                 />
                 {fieldErrors.name?.[0] ? (
                   <p className="text-xs text-destructive">
@@ -297,7 +328,7 @@ export function ContactSection() {
                   placeholder="you@example.com"
                   autoComplete="email"
                   aria-invalid={Boolean(fieldErrors.email?.length)}
-                  className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/60 focus:border-highlight focus:outline-none"
+                  className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/65 focus:border-highlight focus:outline-none"
                 />
                 {fieldErrors.email?.[0] ? (
                   <p className="text-xs text-destructive">
@@ -321,7 +352,7 @@ export function ContactSection() {
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Role opportunity, collaboration, or project inquiry"
                 aria-invalid={Boolean(fieldErrors.subject?.length)}
-                className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/60 focus:border-highlight focus:outline-none"
+                className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/65 focus:border-highlight focus:outline-none"
               />
               {fieldErrors.subject?.[0] ? (
                 <p className="text-xs text-destructive">
@@ -344,7 +375,7 @@ export function ContactSection() {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me about your idea, role, or timeline..."
                 aria-invalid={Boolean(fieldErrors.message?.length)}
-                className="w-full resize-y rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/60 focus:border-highlight focus:outline-none"
+                className="w-full resize-y rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/65 focus:border-highlight focus:outline-none"
               />
               {fieldErrors.message?.[0] ? (
                 <p className="text-xs text-destructive">
@@ -396,20 +427,22 @@ export function ContactSection() {
               <p className="font-mono text-[11px] text-muted-foreground">
                 Validated with Zod · Honest delivery status
               </p>
-              <Button
-                type="submit"
-                size="lg"
-                disabled={submitState.kind === "submitting"}
-                data-cursor="SEND"
-                className="h-12 rounded-full bg-highlight px-7 font-mono text-xs font-semibold tracking-[0.14em] text-[#090B12] uppercase hover:bg-highlight/90"
-              >
-                <span>
-                  {submitState.kind === "submitting"
-                    ? "Sending..."
-                    : "Send Message"}
-                </span>
-                <Send className="size-3.5" aria-hidden="true" />
-              </Button>
+              <Magnetic>
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={submitState.kind === "submitting"}
+                  data-cursor="SEND"
+                  className="h-12 rounded-full bg-highlight px-7 font-mono text-xs font-semibold tracking-[0.14em] text-highlight-foreground uppercase hover:bg-highlight/90"
+                >
+                  <span>
+                    {submitState.kind === "submitting"
+                      ? "Sending..."
+                      : "Send Message"}
+                  </span>
+                  <Send className="size-3.5" aria-hidden="true" />
+                </Button>
+              </Magnetic>
             </div>
           </form>
         </div>

@@ -23,7 +23,7 @@ export default function NotFound() {
           <Button
             asChild
             size="lg"
-            className="rounded-full bg-highlight font-mono text-xs font-semibold tracking-wider text-[#090B12] uppercase hover:bg-highlight/90"
+            className="rounded-full bg-highlight font-mono text-xs font-semibold tracking-wider text-highlight-foreground uppercase hover:bg-highlight/90"
           >
             <Link href="/">
               <ArrowLeft aria-hidden="true" />
@@ -36,7 +36,7 @@ export default function NotFound() {
             size="lg"
             className="rounded-full font-mono text-xs tracking-wider uppercase"
           >
-            <Link href="/projects">Browse Projects</Link>
+            <Link href="/projects">Explore Projects</Link>
           </Button>
         </div>
       </Container>

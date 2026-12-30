@@ -1,10 +1,13 @@
+export type ProjectClassification = "professional" | "personal";
+
 export type ProjectCategory =
   "frontend" | "fullstack" | "mobile" | "backend" | "python" | "other";
 
 export type ProjectStatus =
-  "completed" | "in-progress" | "academic" | "internship" | "planned";
+  "current" | "previous" | "completed" | "academic" | "planned";
 
 export type ProjectMockupType =
+  | "invocreto"
   | "volunteerconnect"
   | "latzio"
   | "restez"
@@ -29,6 +32,10 @@ export interface Project {
   slug: string;
   index: string;
   title: string;
+  classification: ProjectClassification;
+  classificationLabel: string;
+  organization?: string;
+  domain?: string;
   tagline: string;
   summary: string;
   description: string;
@@ -36,15 +43,22 @@ export interface Project {
   categoryLabel: string;
   platform: string;
   status: ProjectStatus;
+  statusLabel: string;
   featured: boolean;
   role: string;
   timeline: string;
   accentHex: string;
   mockupType: ProjectMockupType;
+  /** Technologies confirmed as used by the project overall */
   techStack: string[];
+  /** Label clarifying whether techStack reflects project stack or personal build stack */
+  techStackHeading?: string;
   problem: string;
   solution: string;
+  /** Confirmed individual contributions */
   contribution: string[];
+  /** Optional heading override e.g. "Technical Exposure" for Invocreto */
+  contributionHeading?: string;
   features: string[];
   challenges: string[];
   architecture: ProjectArchitectureLayer[];
@@ -56,7 +70,8 @@ export interface Project {
   note?: string;
 }
 
-export type SkillCategory = "frontend" | "backend" | "database" | "tools";
+export type SkillCategory =
+  "frontend" | "backend" | "architecture" | "database" | "tools";
 
 export interface Skill {
   id: string;
@@ -69,19 +84,26 @@ export interface Skill {
   note?: string;
 }
 
+export interface CompanyRole {
+  id: string;
+  designation: string;
+  statusLabel: string;
+  isCurrent: boolean;
+  employmentType: string;
+  duration?: string;
+  /** Single-source-of-truth reference into src/data/professional-projects.ts */
+  projectSlug: string;
+  summary: string;
+}
+
 export interface Experience {
   id: string;
-  role: string;
   company: string;
-  projectLabel?: string;
   location: string;
-  employmentType:
-    "full-time" | "part-time" | "contract" | "internship" | "freelance";
-  startDate: string;
-  endDate: string | null;
+  progressionLabel: string;
   summary: string;
-  responsibilities: string[];
-  technologies: string[];
+  /** Chronological roles under the same employer (newest first) */
+  roles: CompanyRole[];
   companyUrl?: string | null;
 }
 

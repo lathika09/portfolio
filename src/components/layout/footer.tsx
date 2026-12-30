@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 
+import { LKLogoMark } from "@/components/brand/lk-logo";
 import { Container } from "@/components/layout/container";
 import { useSmoothScroll } from "@/components/layout/smooth-scroll-provider";
 import { siteConfig } from "@/data/experience";
@@ -11,6 +12,7 @@ const quickLinks = [
   { href: "/#about", label: "About" },
   { href: "/#skills", label: "Skills" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#achievements", label: "Achievements" },
   { href: "/projects", label: "Projects" },
   { href: "/#contact", label: "Contact" },
 ] as const;
@@ -27,9 +29,12 @@ export function Footer() {
       <Container size="wide" className="py-12 sm:py-16">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div className="space-y-4">
-            <p className="font-mono text-xs tracking-[0.2em] text-highlight uppercase">
-              Beyond The Interface
-            </p>
+            <div className="flex items-center gap-3">
+              <LKLogoMark size={38} />
+              <p className="font-mono text-xs tracking-[0.2em] text-highlight uppercase">
+                Beyond The Interface
+              </p>
+            </div>
             <p className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
               {siteConfig.name}
             </p>
