@@ -71,7 +71,17 @@ export interface Project {
 }
 
 export type SkillCategory =
-  "frontend" | "backend" | "architecture" | "database" | "tools";
+  | "languages"
+  | "frontend"
+  | "backend"
+  | "apis"
+  | "database"
+  | "baas"
+  | "orm"
+  | "architecture"
+  | "templating"
+  | "tools"
+  | "other";
 
 export interface Skill {
   id: string;

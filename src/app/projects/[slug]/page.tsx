@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({
                 color: project.accentHex,
               }}
             >
-              Case Study {project.index} · {project.categoryLabel}
+              Project {project.index} · {project.categoryLabel}
             </span>
           </div>
 

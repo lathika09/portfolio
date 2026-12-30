@@ -36,29 +36,29 @@ const FILTERS: Array<{ id: FilterKind; label: string }> = [
 const ARCHITECTURE_LAYERS = [
   {
     id: "ui",
-    label: "Interface Layer",
-    meta: "React · Next.js · Tailwind · Responsive UI",
+    label: "Frontend Development",
+    meta: "Angular · Next.js · React.js · Tailwind CSS",
     icon: Layers,
     accent: "text-accent border-accent/40 bg-accent/10",
   },
   {
     id: "api",
-    label: "Logic & APIs",
-    meta: "Python · Java · REST Integration · Validation",
+    label: "Services & Messaging",
+    meta: "Express.js · REST APIs · RabbitMQ · Microservices",
     icon: Server,
     accent: "text-primary border-primary/45 bg-primary/10",
   },
   {
     id: "db",
-    label: "Data Layer",
-    meta: "PostgreSQL · MySQL · MongoDB · Firebase",
+    label: "Database & ORM",
+    meta: "PostgreSQL · Sequelize",
     icon: Database,
     accent: "text-highlight border-highlight/40 bg-highlight/10",
   },
   {
     id: "ops",
-    label: "Workflow & Tooling",
-    meta: "Git · VS Code · Postman · Docker",
+    label: "Tools & Design",
+    meta: "Figma · Git · GitHub",
     icon: Wrench,
     accent: "text-foreground border-border bg-card",
   },
@@ -282,9 +282,19 @@ export function AboutSection() {
                   className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/55"
                 >
                   <div className="space-y-2">
-                    <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-highlight uppercase">
-                      <GraduationCap className="size-3.5" aria-hidden="true" />
-                      <span>Education</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-highlight uppercase">
+                        <GraduationCap
+                          className="size-3.5"
+                          aria-hidden="true"
+                        />
+                        <span>Education</span>
+                      </div>
+                      {edu.id === "mca-sterling" ? (
+                        <span className="rounded-full border border-highlight/40 bg-highlight/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-highlight">
+                          8.92 CGPA
+                        </span>
+                      ) : null}
                     </div>
                     <h3 className="font-heading text-lg font-semibold text-foreground">
                       {edu.degree}

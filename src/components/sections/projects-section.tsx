@@ -28,7 +28,7 @@ export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const { reducedMotion } = useSmoothScroll();
+  const { scrollToTarget, reducedMotion } = useSmoothScroll();
   const [activeSlide, setActiveSlide] = useState(0);
 
   // Desktop pinned horizontal ScrollTrigger showcase for Personal Projects
@@ -87,7 +87,7 @@ export function ProjectsSection() {
     if (trigger) {
       const targetProgress = index / Math.max(1, personalProjects.length - 1);
       const y = trigger.start + (trigger.end - trigger.start) * targetProgress;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      scrollToTarget(y);
     }
   };
 
@@ -105,7 +105,7 @@ export function ProjectsSection() {
         >
           <EditorialSectionHeader
             index="05"
-            label="Projects"
+            label="Selected Projects"
             title="Projects"
             description="Organized clearly into Professional Projects completed at SharpSuite Business Solutions LLP and independently developed Personal Projects."
           />
@@ -213,7 +213,7 @@ export function ProjectsSection() {
                           className="rounded-full bg-highlight px-5 font-mono text-xs font-semibold tracking-wider text-highlight-foreground uppercase hover:bg-highlight/90"
                         >
                           <Link href={`/projects/${project.slug}`}>
-                            <span>View Case Study</span>
+                            <span>View Project</span>
                             <ArrowUpRight
                               className="size-4"
                               aria-hidden="true"
@@ -342,7 +342,7 @@ export function ProjectsSection() {
                         className="h-11 rounded-full bg-highlight px-6 font-mono text-xs font-semibold tracking-[0.14em] text-highlight-foreground uppercase hover:bg-highlight/90"
                       >
                         <Link href={`/projects/${project.slug}`}>
-                          <span>View Case Study</span>
+                          <span>View Project</span>
                           <ArrowUpRight className="size-4" aria-hidden="true" />
                         </Link>
                       </Button>
@@ -455,7 +455,7 @@ export function ProjectsSection() {
                   className="rounded-full bg-highlight font-mono text-xs font-semibold tracking-wider text-highlight-foreground uppercase hover:bg-highlight/90"
                 >
                   <Link href={`/projects/${project.slug}`}>
-                    <span>View Case Study</span>
+                    <span>View Project</span>
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </Link>
                 </Button>

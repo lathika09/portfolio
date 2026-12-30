@@ -6,12 +6,18 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Braces,
+  Code2,
   Database,
+  FileCode2,
+  Flame,
   GitBranch,
+  Layers,
   Layout,
   Link2,
   Network,
+  Search,
   Server,
+  Webhook,
   Wrench,
 } from "lucide-react";
 
@@ -28,11 +34,17 @@ gsap.registerPlugin(ScrollTrigger);
 type ActiveFilter = "all" | SkillCategory;
 
 const CATEGORY_ICONS = {
+  languages: Code2,
   frontend: Layout,
   backend: Server,
-  architecture: Network,
+  apis: Webhook,
   database: Database,
+  baas: Flame,
+  orm: Layers,
+  architecture: Network,
+  templating: FileCode2,
   tools: Wrench,
+  other: Search,
 } as const;
 
 export function SkillsSection() {
@@ -192,7 +204,15 @@ export function SkillsSection() {
             </svg>
 
             <div className="relative z-10 grid grid-cols-5 gap-3">
-              {skillCategories.map((cat) => {
+              {(
+                [
+                  "frontend",
+                  "backend",
+                  "apis",
+                  "architecture",
+                  "database",
+                ] as const
+              ).map((cat) => {
                 const meta = skillCategoryMeta[cat];
                 const isSelectedGroup = selectedSkill.category === cat;
                 const Icon = CATEGORY_ICONS[cat];

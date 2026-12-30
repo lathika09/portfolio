@@ -48,25 +48,22 @@ const HeroScene = dynamic(
 
 const SEQUENCE_WORDS = ["DESIGN.", "DEVELOP.", "BUILD.", "INNOVATE."] as const;
 
-const HEADING_LINES = [
-  ["Building", "Digital"],
-  ["Experiences", "That"],
-  ["Make", "An", "Impact."],
-] as const;
+const HEADING_LINES = [["Software"], ["Developer"]] as const;
 
 const TECH_TICKER = [
-  "React",
+  "Angular",
   "Next.js",
+  "React.js",
   "TypeScript",
+  "JavaScript",
   "Tailwind CSS",
-  "Python",
-  "Java",
+  "Express.js",
+  "REST APIs",
+  "RabbitMQ",
+  "Microservices",
   "PostgreSQL",
-  "MongoDB",
-  "MySQL",
-  "Flutter & Dart",
-  "Firebase",
-  "Git · Postman · Docker",
+  "Sequelize",
+  "Figma · Git · GitHub",
 ] as const;
 
 export function HeroSection() {
@@ -208,7 +205,7 @@ export function HeroSection() {
       ref={sectionRef}
       id="hero"
       onPointerMove={handlePointerMove}
-      className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip border-b border-border bg-background pt-[72px]"
+      className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip border-b border-border bg-background pt-12"
     >
       {/* Subtle drifting architectural grid */}
       <div
@@ -283,7 +280,7 @@ export function HeroSection() {
         {/* Main 12-col hero composition */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left: Identity, Word-by-Word Reveal Heading, Magnetic CTAs */}
-          <div className="space-y-8 lg:col-span-7">
+          <div className="space-y-8 lg:col-span-8">
             <div
               ref={headingWrapRef}
               className="origin-left space-y-3 will-change-transform"
@@ -302,38 +299,11 @@ export function HeroSection() {
               </motion.p>
 
               <h1 className="text-display-hero font-heading font-semibold text-foreground">
-                {HEADING_LINES.map((words, lineIdx) => (
-                  <span key={lineIdx} className="block overflow-hidden pb-1">
-                    {words.map((word, wIdx) => {
-                      const isImpact = word === "Impact.";
-                      const isMidLine = lineIdx === 1;
-                      const delay = 0.08 + lineIdx * 0.1 + wIdx * 0.055;
-                      return (
-                        <motion.span
-                          key={word}
-                          initial={
-                            reducedMotion ? false : { y: "105%", opacity: 0 }
-                          }
-                          animate={{ y: 0, opacity: 1 }}
-                          transition={{
-                            duration: 0.72,
-                            delay,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                          className={
-                            isImpact
-                              ? "mr-[0.22em] inline-block text-highlight"
-                              : isMidLine
-                                ? "mr-[0.22em] inline-block bg-gradient-to-r from-foreground to-accent bg-clip-text text-transparent"
-                                : "mr-[0.22em] inline-block"
-                          }
-                        >
-                          {word}
-                        </motion.span>
-                      );
-                    })}
-                  </span>
-                ))}
+                <span className="block">Driven by Curiosity.</span>
+
+                <span className="block bg-gradient-to-r from-primary via-accent to-highlight bg-clip-text text-transparent">
+                  Defined by Code.
+                </span>
               </h1>
             </div>
 
@@ -348,11 +318,14 @@ export function HeroSection() {
                 }}
                 className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
               >
-                I turn ideas into interactive digital experiences through
-                thoughtful design, clean code and scalable engineering.
+                I&apos;m a Software Developer passionate about building modern,
+                scalable web applications. I enjoy working across the
+                development stack, and creating efficient, reliable solutions
+                with a focus on clean code and great user experiences. Always
+                learning, exploring, and improving.
               </motion.p>
 
-              {/* Magnetic CTAs + Resume + Socials */}
+              {/* Magnetic CTAs + Socials */}
               <motion.div
                 initial={reducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -371,7 +344,7 @@ export function HeroSection() {
                       onClick={() => scrollToTarget("#projects")}
                       className="h-12 rounded-full bg-highlight px-6 font-mono text-xs font-semibold tracking-[0.14em] text-highlight-foreground uppercase hover:bg-highlight/90"
                     >
-                      <span>Explore Projects</span>
+                      <span>View Projects</span>
                       <ArrowUpRight className="size-4" aria-hidden="true" />
                     </Button>
                   </Magnetic>
@@ -380,13 +353,21 @@ export function HeroSection() {
                     <Button
                       size="lg"
                       variant="outline"
-                      onClick={handleResumeClick}
+                      onClick={() => scrollToTarget("#contact")}
                       className="h-12 rounded-full border-border bg-card/85 px-6 font-mono text-xs tracking-[0.14em] text-foreground uppercase hover:border-highlight/60 hover:text-highlight"
                     >
-                      <Download className="size-4" aria-hidden="true" />
-                      <span>Download Resume</span>
+                      <span>Contact Me</span>
                     </Button>
                   </Magnetic>
+
+                  <button
+                    type="button"
+                    onClick={handleResumeClick}
+                    className="inline-flex h-12 items-center gap-1.5 rounded-full px-3 font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase transition-colors hover:text-highlight"
+                  >
+                    <Download className="size-3.5" aria-hidden="true" />
+                    <span>Resume</span>
+                  </button>
                 </div>
 
                 {resumeNotice ? (
@@ -462,12 +443,12 @@ export function HeroSection() {
           </div>
 
           {/* Right: Custom Developer Mascot + Centered Ambient 3D Ring + Balanced Floating Snippets */}
-          <div className="relative flex flex-col items-center justify-center lg:col-span-5">
+          <div className="relative flex flex-col items-center justify-center lg:col-span-4">
             {/* Ambient 3D ring centered behind the mascot card */}
             <div
               ref={sceneWrapRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 opacity-50 will-change-transform sm:h-[460px] sm:w-[460px]"
+              className="pointer-events-none absolute top-1/3 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 opacity-50 will-change-transform sm:h-[460px] sm:w-[460px]"
             >
               <HeroScene reducedMotion={reducedMotion} />
             </div>
@@ -477,7 +458,7 @@ export function HeroSection() {
               ref={floaterARef}
               style={{ x: smoothX, y: smoothY }}
               aria-hidden="true"
-              className="animate-float-slow shadow-editorial pointer-events-none absolute -top-4 left-0 z-20 hidden rounded-lg border border-border bg-card/95 px-3 py-1.5 font-mono text-[10px] leading-snug backdrop-blur-sm xl:block"
+              className="animate-float-slow shadow-editorial pointer-events-none absolute -top-10 left-0 z-20 hidden rounded-lg border border-border bg-card/95 px-3 py-1.5 font-mono text-[10px] leading-snug backdrop-blur-sm xl:block"
             >
               <span className="text-primary">const</span>{" "}
               <span className="text-foreground">role</span>{" "}

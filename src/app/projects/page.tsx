@@ -32,10 +32,10 @@ export default function ProjectsPage() {
           </Button>
 
           <EditorialSectionHeader
-            index="PROJECTS"
+            index="SELECTED PROJECTS"
             label={`${professionalProjects.length + personalProjects.length} Projects`}
             title="Projects"
-            description="Clearly separated into Professional Projects under SharpSuite Business Solutions LLP and independently developed Personal Projects."
+            description="Organized into Professional Projects at SharpSuite Business Solutions LLP and independently developed Personal Projects."
           />
         </div>
 

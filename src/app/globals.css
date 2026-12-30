@@ -8,6 +8,7 @@
   --bg-primary: #090b12;
   --bg-secondary: #101521;
   --bg-card: #151b29;
+  --bg-elevated: #1c2433;
   --bg-chrome: #0d121d;
   --bg-device: #0b101b;
   --accent-primary: #a78bfa;
@@ -82,6 +83,7 @@
   --bg-primary: #f8f9fc;
   --bg-secondary: #f0f2f8;
   --bg-card: #ffffff;
+  --bg-elevated: #f3f4f8;
   --bg-chrome: #f0f2f8;
   --bg-device: #f8f9fc;
   --accent-primary: #6d28d9;
@@ -89,7 +91,7 @@
   --accent-highlight: #059669;
   --text-primary: #111827;
   --text-secondary: #64748b;
-  --border-default: #dce2ee;
+  --border-default: #e5e7eb;
 
   /* Theme-aware effects */
   --grid-line: rgba(37, 99, 235, 0.06);
@@ -142,6 +144,7 @@
   --color-surface-foreground: var(--surface-foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--bg-elevated);
   --color-chrome: var(--bg-chrome);
   --color-device: var(--bg-device);
   --color-popover: var(--popover);

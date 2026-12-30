@@ -31,25 +31,22 @@ const COMMAND_OUTPUTS: Record<
   ],
   stack: [
     {
-      text: "frontend  → React · Next.js · Tailwind CSS · JS · HTML/CSS",
+      text: "frontend  → Angular · Next.js · React.js · TS · Tailwind",
       tone: "accent",
     },
     {
-      text: "backend   → Python · Java · API integration",
+      text: "backend   → Express.js · REST API Integration",
       tone: "default",
     },
     {
-      text: "concepts  → Microservices (exposure) · Service-based arch",
+      text: "arch      → Microservices (exposure) · RabbitMQ",
       tone: "accent",
     },
     {
-      text: "database  → PostgreSQL · Sequelize · MySQL · MongoDB",
+      text: "database  → PostgreSQL · Sequelize",
       tone: "mint",
     },
-    {
-      text: "design    → Figma · Git · VS Code · Postman · Docker",
-      tone: "muted",
-    },
+    { text: "tools     → Figma · Git · GitHub", tone: "muted" },
   ],
   projects: [
     {

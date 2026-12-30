@@ -480,9 +480,9 @@ function InvoCretoMockup({ accent }: { accent: string }) {
 
         <div className="grid gap-3 sm:grid-cols-3">
           {[
-            { label: "UI & Frontend", value: "From Figma" },
-            { label: "Company", value: "SharpSuite" },
-            { label: "Exposure", value: "Microservices" },
+            { label: "Frontend", value: "Angular" },
+            { label: "Services", value: "Express.js" },
+            { label: "Messaging", value: "RabbitMQ" },
           ].map((item) => (
             <div
               key={item.label}
@@ -499,8 +499,8 @@ function InvoCretoMockup({ accent }: { accent: string }) {
         </div>
 
         <div className="rounded-xl border border-highlight/25 bg-highlight/[0.06] p-3.5 font-mono text-[11px] text-muted-foreground">
-          Built UI from Figma · API integration · Microservices backend
-          exposure.
+          UI from Figma · Angular frontend · Express.js APIs · RabbitMQ in
+          microservices.
         </div>
       </div>
     </BrowserFrame>

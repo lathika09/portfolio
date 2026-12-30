@@ -105,7 +105,7 @@ export default function OpenGraphImage() {
             background: "#151B29",
           }}
         >
-          React · Next.js · TypeScript
+          Angular · Next.js · TypeScript
         </span>
         <span
           style={{
@@ -115,7 +115,7 @@ export default function OpenGraphImage() {
             background: "#151B29",
           }}
         >
-          Python · Java · PostgreSQL
+          Express.js · RabbitMQ · PostgreSQL
         </span>
         <span
           style={{

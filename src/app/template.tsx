@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { useSmoothScroll } from "@/components/layout/smooth-scroll-provider";
 
 /**
- * Polished route entrance transition between Home, Projects archive, and Case Study pages.
+ * Polished route entrance transition between Home, Projects, and Project detail pages.
  */
 export default function Template({ children }: { children: ReactNode }) {
   const { reducedMotion } = useSmoothScroll();

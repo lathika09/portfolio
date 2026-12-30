@@ -284,7 +284,7 @@ export function ContactSection() {
                 Send a message
               </p>
               <span className="font-mono text-[11px] text-muted-foreground">
-                POST /api/contact
+                SMTP · lathikakotian34@gmail.com
               </span>
             </div>
 
@@ -425,7 +425,7 @@ export function ContactSection() {
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <p className="font-mono text-[11px] text-muted-foreground">
-                Validated with Zod · Honest delivery status
+                Validated with Zod · Delivered via Nodemailer SMTP
               </p>
               <Magnetic>
                 <Button

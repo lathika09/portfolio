@@ -29,7 +29,7 @@ export const experiences: Experience[] = [
         employmentType: "Currently employed",
         projectSlug: "invocreto",
         summary:
-          "Building and improving user interfaces from scratch from Figma designs, integrating frontend components with backend APIs, and working alongside a microservices-based backend architecture.",
+          "Built UIs from scratch from Figma, developed Angular frontend interfaces, integrated backend APIs, and worked with Express.js and RabbitMQ in a microservices-based architecture.",
       },
       {
         id: "sharpsuite-frontend-intern",
@@ -57,8 +57,8 @@ export const education: Education[] = [
     startDate: "[TODO: Start Year]",
     endDate: "[TODO: End Year]",
     highlights: [
-      "Advancing full-stack application development, software engineering, and modern database systems.",
-      "[TODO: Add CGPA, coursework, or committees if you wish to display them.]",
+      "CGPA: 8.92 — Advancing full-stack application development, software engineering, and modern database systems.",
+      "[TODO: Add coursework or committees if you wish to display them.]",
     ],
     institutionUrl: null,
   },
@@ -160,9 +160,9 @@ export const socialLinks: SocialLink[] = [
   {
     id: "email",
     label: "Email",
-    handle: "[Add email in src/data/experience.ts]",
+    handle: "lathikakotian34@gmail.com",
     platform: "email",
-    href: null,
+    href: "mailto:lathikakotian34@gmail.com",
   },
   {
     id: "linkedin",
@@ -183,10 +183,11 @@ export const socialLinks: SocialLink[] = [
 export const siteConfig: SiteConfig = {
   name: "Lathika Kotian",
   shortName: "LK",
-  profession: "Software Developer · Frontend & UI/UX",
-  title: "Lathika Kotian — Software Developer | Frontend & Full Stack",
+  profession:
+    "Full Stack Development · Microservices Architecture",
+  title: "Lathika Kotian — Software Developer",
   description:
-    "Portfolio of Lathika Kotian — Software Developer at SharpSuite Business Solutions LLP (previously Frontend Developer Intern, 6 months), working on Invocreto and IndiaCorporates plus personal projects.",
+    "I'm a Software Developer focused on building modern, responsive, and user-friendly web applications. Working with Angular, Next.js, Express.js, RabbitMQ, PostgreSQL, and microservices-based architectures.",
   targetRoles: [
     "Software Developer",
     "Frontend Developer",

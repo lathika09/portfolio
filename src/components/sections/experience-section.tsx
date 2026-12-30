@@ -242,7 +242,7 @@ export function ExperienceSection() {
                             className="rounded-full bg-highlight px-4 font-mono text-[11px] font-semibold tracking-wider text-highlight-foreground uppercase hover:bg-highlight/90"
                           >
                             <Link href={`/projects/${project.slug}`}>
-                              <span>View Case Study</span>
+                              <span>View Project</span>
                               <ArrowUpRight
                                 className="size-3.5"
                                 aria-hidden="true"
