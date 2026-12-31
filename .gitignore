@@ -50,3 +50,6 @@ next-env.d.ts
 .idea
 *.swp
 *.swo
+
+AGENTS1.md
+README1.md

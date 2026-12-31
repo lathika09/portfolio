@@ -40,7 +40,7 @@ export function Footer() {
             </p>
             <p className="max-w-md text-sm text-muted-foreground">
               {siteConfig.profession}. Crafted with Next.js, TypeScript,
-              Tailwind CSS, GSAP, Lenis, Motion, and React Three Fiber.
+              Tailwind CSS, GSAP, and Motion.
             </p>
           </div>
 
@@ -88,7 +88,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col justify-between gap-2 border-t border-border/80 pt-6 font-mono text-xs text-muted-foreground sm:flex-row">
           <span>
-            © {currentYear} {siteConfig.name}
+            © {new Date().getFullYear()} {siteConfig.name}
           </span>
           <span>Designed &amp; engineered from scratch</span>
         </div>
