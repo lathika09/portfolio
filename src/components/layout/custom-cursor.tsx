@@ -21,9 +21,7 @@ function getServerPointerSnapshot() {
 }
 
 /**
- * Subtle desktop-only pointer ring that provides contextual feedback on elements
- * annotated with `data-cursor="LABEL"`. Automatically disabled on touch devices
- * and when prefers-reduced-motion is active.
+ * Theme-aware desktop pointer ring with contextual labels on elements annotated with `data-cursor`.
  */
 export function CustomCursor() {
   const enabled = useSyncExternalStore(
@@ -54,7 +52,7 @@ export function CustomCursor() {
       const target = event.target as HTMLElement | null;
       const cursorEl = target?.closest<HTMLElement>("[data-cursor]");
       const interactiveEl = target?.closest<HTMLElement>(
-        "a, button, input, textarea, select, [role='button'], [role='tab']",
+        "a, button, input, textarea, select, [role='button'], [role='tab'], [role='radio']",
       );
 
       if (cursorEl) {
@@ -87,29 +85,35 @@ export function CustomCursor() {
       className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
     >
       <motion.div
-        style={{ x: ringX, y: ringY }}
+        style={{
+          x: ringX,
+          y: ringY,
+          backgroundColor: label
+            ? "var(--cursor-pill-bg)"
+            : interactive
+              ? "var(--cursor-active-fill)"
+              : "var(--cursor-fill)",
+          borderColor: label
+            ? "var(--cursor-pill-bg)"
+            : interactive
+              ? "var(--cursor-active-ring)"
+              : "var(--cursor-ring)",
+        }}
         animate={{
           opacity: visible ? 1 : 0,
           width: label ? 76 : interactive ? 40 : 22,
           height: label ? 76 : interactive ? 40 : 22,
           marginLeft: label ? -38 : interactive ? -20 : -11,
           marginTop: label ? -38 : interactive ? -20 : -11,
-          backgroundColor: label
-            ? "rgba(63, 255, 163, 0.94)"
-            : interactive
-              ? "rgba(124, 58, 237, 0.14)"
-              : "rgba(248, 250, 252, 0.04)",
-          borderColor: label
-            ? "rgba(63, 255, 163, 1)"
-            : interactive
-              ? "rgba(124, 58, 237, 0.65)"
-              : "rgba(148, 163, 184, 0.45)",
         }}
         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
         className="flex items-center justify-center rounded-full border"
       >
         {label ? (
-          <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#090B12] uppercase">
+          <span
+            style={{ color: "var(--cursor-pill-ink)" }}
+            className="font-mono text-micro font-semibold tracking-label uppercase"
+          >
             {label}
           </span>
         ) : null}

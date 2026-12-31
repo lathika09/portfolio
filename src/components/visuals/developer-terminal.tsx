@@ -20,40 +20,57 @@ const COMMAND_OUTPUTS: Record<
 > = {
   whoami: [
     { text: "Lathika Kotian", tone: "mint" },
-    { text: "Frontend & Full Stack Developer", tone: "default" },
     {
-      text: "MCA · NCRD's Sterling Institute of Management Studies",
-      tone: "muted",
+      text: "Software Developer · SharpSuite Business Solutions LLP",
+      tone: "default",
+    },
+    {
+      text: "Path: Frontend Developer Intern (6m) → Software Developer",
+      tone: "accent",
     },
   ],
   stack: [
     {
-      text: "frontend  → React · Next.js · Tailwind CSS · JS · HTML/CSS",
+      text: "frontend  → Angular · Next.js · React.js · TS · Tailwind",
       tone: "accent",
     },
     {
-      text: "backend   → Python · Java · REST API integration",
+      text: "backend   → Express.js · REST API Integration",
       tone: "default",
     },
-    { text: "database  → PostgreSQL · MySQL · MongoDB", tone: "mint" },
-    { text: "tools     → Git · VS Code · Postman · Docker", tone: "muted" },
+    {
+      text: "arch      → Microservices (exposure) · RabbitMQ",
+      tone: "accent",
+    },
+    {
+      text: "database  → PostgreSQL · Sequelize",
+      tone: "mint",
+    },
+    { text: "tools     → Figma · Git · GitHub", tone: "muted" },
   ],
   projects: [
     {
-      text: "01 VolunteerConnect   [React · Tailwind · PostgreSQL]",
+      text: "PRO 01 Invocreto        [Current · invocreto.com]",
       tone: "mint",
     },
     {
-      text: "02 IndiaCorporates    [Frontend Internship · Figma UI]",
+      text: "PRO 02 IndiaCorporates  [Previous · indiacorporates.com]",
+      tone: "accent",
+    },
+    {
+      text: "APP 01 VolunteerConnect [React · Tailwind · PostgreSQL]",
+      tone: "mint",
+    },
+    {
+      text: "APP 02 RestEZ           [Flutter · Dart · Firebase]",
       tone: "default",
     },
     {
-      text: "03 RestEZ             [Flutter · Dart · Firebase]",
+      text: "APP 03 MediWise         [Android · PDF Rx · Live Chat]",
       tone: "accent",
     },
-    { text: "04 MediWise           [Android Healthcare App]", tone: "default" },
-    { text: "05 LatZio             [Social Media Web App]", tone: "default" },
-    { text: "06 Library System     [Python Application]", tone: "muted" },
+    { text: "APP 04 LatZio           [Social Media Web App]", tone: "default" },
+    { text: "APP 05 Library System   [Python Application]", tone: "muted" },
   ],
   awards: [
     { text: "★ Best Student Award — Top 3 Runner Up (2024)", tone: "mint" },
@@ -114,24 +131,24 @@ export function DeveloperTerminal({ className }: { className?: string }) {
       data-cursor="TYPE"
       onClick={() => inputRef.current?.focus()}
       className={cn(
-        "w-full overflow-hidden rounded-xl border border-border bg-[#0d121d]/95 shadow-2xl shadow-black/50 backdrop-blur-md",
+        "shadow-editorial w-full overflow-hidden rounded-xl border border-border bg-chrome/95 backdrop-blur-md transition-colors",
         className,
       )}
     >
       {/* Window chrome */}
-      <div className="flex items-center justify-between border-b border-border bg-card/85 px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-border bg-card/90 px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="size-2.5 rounded-full bg-[#ef4444]/75" />
-            <span className="size-2.5 rounded-full bg-[#f59e0b]/75" />
-            <span className="size-2.5 rounded-full bg-[#3FFFA3]/80" />
+            <span className="size-2.5 rounded-full bg-destructive/80" />
+            <span className="size-2.5 rounded-full bg-amber-500/80" />
+            <span className="size-2.5 rounded-full bg-highlight/85" />
           </span>
-          <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+          <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-label text-muted-foreground">
             <Terminal className="size-3 text-highlight" aria-hidden="true" />
             <span>lathika@portfolio:~</span>
           </span>
         </div>
-        <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+        <span className="font-mono text-micro tracking-widest text-muted-foreground uppercase">
           Interactive
         </span>
       </div>
@@ -177,7 +194,7 @@ export function DeveloperTerminal({ className }: { className?: string }) {
             placeholder="type a command (e.g. stack)"
             spellCheck={false}
             autoComplete="off"
-            className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
+            className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
           />
           <button
             type="submit"
@@ -198,7 +215,7 @@ export function DeveloperTerminal({ className }: { className?: string }) {
                 e.stopPropagation();
                 execute(cmd);
               }}
-              className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-highlight/60 hover:text-highlight"
+              className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-micro text-muted-foreground transition-colors hover:border-highlight/60 hover:text-highlight"
             >
               {cmd}
             </button>

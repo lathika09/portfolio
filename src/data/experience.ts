@@ -8,80 +8,57 @@ import type {
 } from "@/types";
 
 /**
- * Verified internships & work experience from supplied details.
- * Exact dates and additional bullet points are intentionally marked editable — update when ready.
+ * Single employer: SharpSuite Business Solutions LLP.
+ * Two chronological roles nested under the SAME company (never separate employers).
+ * Project details live exclusively in src/data/professional-projects.ts (single source of truth).
  */
 export const experiences: Experience[] = [
   {
-    id: "sharpsuite-indiacorporates",
-    role: "Frontend Development Intern",
-    company: "Sharpsuite Business Solutions LLP",
-    projectLabel: "IndiaCorporates",
+    id: "sharpsuite-business-solutions",
+    company: "SharpSuite Business Solutions LLP",
     location: "[TODO: City / Remote]",
-    employmentType: "internship",
-    startDate: "[TODO: Start Date]",
-    endDate: "[TODO: End Date]",
+    progressionLabel: "Frontend Developer Intern → Software Developer",
     summary:
-      "Contributed to the public-facing IndiaCorporates website, translating Figma designs into responsive web pages and implementing tool and service views.",
-    responsibilities: [
-      "Built responsive public-facing web pages aligned with provided Figma designs.",
-      "Implemented structured frontend sections for IndiaCorporates tools and services.",
-      "Focused on layout consistency, clean component structure, and cross-device responsiveness.",
+      "My sole employer, where I progressed from a 6-month Frontend Developer Internship working on IndiaCorporates to my current role as Software Developer working on Invocreto.",
+    roles: [
+      {
+        id: "sharpsuite-software-developer",
+        designation: "Software Developer",
+        statusLabel: "Current Role · Currently Employed",
+        isCurrent: true,
+        employmentType: "Currently employed",
+        projectSlug: "invocreto",
+        summary:
+          "Built UIs from scratch from Figma, developed Angular frontend interfaces, integrated backend APIs, and worked with Express.js and RabbitMQ in a microservices-based architecture.",
+      },
+      {
+        id: "sharpsuite-frontend-intern",
+        designation: "Frontend Developer Intern",
+        statusLabel: "Previous Role",
+        isCurrent: false,
+        employmentType: "Internship",
+        duration: "6 months",
+        projectSlug: "indiacorporates",
+        summary:
+          "Designed website UI layouts from scratch in Figma, built responsive Home, About, Services, and Tools pages, and contributed to SEO and frontend performance improvements.",
+      },
     ],
-    technologies: ["Frontend Web", "Responsive UI", "Figma Implementation"],
-    companyUrl: null,
-  },
-  {
-    id: "oasis-infobyte",
-    role: "Web Developer Intern",
-    company: "Oasis Infobyte",
-    location: "[TODO: Location / Virtual]",
-    employmentType: "internship",
-    startDate: "[TODO: Start Date]",
-    endDate: "[TODO: End Date]",
-    summary:
-      "Completed web development internship tasks strengthening core frontend engineering, responsive layouts, and UI implementation fundamentals.",
-    responsibilities: [
-      "Built interactive web pages focusing on HTML, CSS, JavaScript, and responsive layout patterns.",
-      "[TODO: Add specific task names or highlights from your Oasis Infobyte resume entry.]",
-    ],
-    technologies: ["HTML", "CSS", "JavaScript"],
-    companyUrl: null,
-  },
-  {
-    id: "codeclause",
-    role: "Python Developer Intern",
-    company: "CodeClause",
-    location: "[TODO: Location / Virtual]",
-    employmentType: "internship",
-    startDate: "[TODO: Start Date]",
-    endDate: "[TODO: End Date]",
-    summary:
-      "Applied Python programming fundamentals to internship development assignments focused on structured logic and practical problem solving.",
-    responsibilities: [
-      "Developed Python-based internship scripts and applications with clear modular structure.",
-      "[TODO: Add specific project names or highlights from your CodeClause resume entry.]",
-    ],
-    technologies: ["Python"],
     companyUrl: null,
   },
 ];
 
-/**
- * Verified academic background. Update exact years and optional highlights as needed.
- */
 export const education: Education[] = [
   {
     id: "mca-sterling",
     institution: "NCRD's Sterling Institute of Management Studies",
     degree: "Master of Computer Applications (MCA)",
     fieldOfStudy: "Computer Applications",
-    location: "[TODO: Navi Mumbai / City]",
+    location: "[TODO: City]",
     startDate: "[TODO: Start Year]",
     endDate: "[TODO: End Year]",
     highlights: [
-      "Advancing full-stack application development, software engineering, and modern database systems.",
-      "[TODO: Add CGPA, coursework, or committees if you wish to display them.]",
+      "CGPA: 8.92 — Advancing full-stack application development, software engineering, and modern database systems.",
+      "[TODO: Add coursework or committees if you wish to display them.]",
     ],
     institutionUrl: null,
   },
@@ -101,9 +78,6 @@ export const education: Education[] = [
   },
 ];
 
-/**
- * Verified achievements & recognitions from supplied resume highlights.
- */
 export const achievements: Achievement[] = [
   {
     id: "best-student-2024",
@@ -134,10 +108,6 @@ export const achievements: Achievement[] = [
   },
 ];
 
-/**
- * Combined narrative timeline rendered in the About section.
- * Dates marked editable until exact timelines are supplied.
- */
 export const journeyMilestones: JourneyMilestone[] = [
   {
     id: "journey-bsc",
@@ -147,24 +117,6 @@ export const journeyMilestones: JourneyMilestone[] = [
     organization: "[TODO: College Name]",
     description:
       "Established core foundations in programming, web development, data structures, and relational databases.",
-  },
-  {
-    id: "journey-codeclause",
-    kind: "experience",
-    dateLabel: "Internship",
-    title: "Python Developer Intern",
-    organization: "CodeClause",
-    description:
-      "Strengthened Python programming and application logic through structured internship tasks.",
-  },
-  {
-    id: "journey-oasis",
-    kind: "experience",
-    dateLabel: "Internship",
-    title: "Web Developer Intern",
-    organization: "Oasis Infobyte",
-    description:
-      "Developed responsive frontend pages and practiced interactive UI implementation.",
   },
   {
     id: "journey-achievements-2024",
@@ -185,55 +137,62 @@ export const journeyMilestones: JourneyMilestone[] = [
       "Deepening full-stack engineering, modern web architecture, backend APIs, and database design.",
   },
   {
-    id: "journey-indiacorporates",
+    id: "journey-sharpsuite-intern",
     kind: "experience",
-    dateLabel: "Industry Project",
-    title: "Frontend Development — IndiaCorporates",
-    organization: "Sharpsuite Business Solutions LLP",
+    dateLabel: "Internship · 6 mo",
+    title: "Frontend Developer Intern — IndiaCorporates",
+    organization: "SharpSuite Business Solutions LLP",
     description:
-      "Translated Figma designs into responsive public web pages, tools, and services sections.",
+      "Created Figma UI designs from scratch, built responsive Home, About, Services, and Tools pages, and contributed to SEO and performance.",
+  },
+  {
+    id: "journey-sharpsuite-dev",
+    kind: "experience",
+    dateLabel: "Current Role",
+    title: "Software Developer — Invocreto",
+    organization: "SharpSuite Business Solutions LLP",
+    description:
+      "Currently building and improving interfaces from Figma, integrating APIs, and working alongside a microservices-based backend architecture.",
   },
 ];
 
-/**
- * Editable social & contact links.
- * Leave href as null until verified URLs / email address are provided.
- */
 export const socialLinks: SocialLink[] = [
   {
     id: "email",
     label: "Email",
-    handle: "[Add email in src/data/experience.ts]",
+    handle: "lathikakotian34@gmail.com",
     platform: "email",
-    href: null,
+    href: "mailto:lathikakotian34@gmail.com",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    handle: "[Add LinkedIn URL]",
+    handle: "linkedin.com/in/lathika-kotian",
     platform: "linkedin",
-    href: null,
+    href: "https://www.linkedin.com/in/lathika-kotian-1aa641223/",
   },
   {
     id: "github",
     label: "GitHub",
-    handle: "[Add GitHub URL]",
+    handle: "github.com/lathika09",
     platform: "github",
-    href: null,
+    href: "https://github.com/lathika09",
   },
 ];
 
 export const siteConfig: SiteConfig = {
   name: "Lathika Kotian",
   shortName: "LK",
-  profession: "Frontend & Full Stack Developer",
-  title: "Lathika Kotian — Frontend & Full Stack Developer",
+  profession: "Full Stack Development · Microservices Architecture",
+  title: "Lathika Kotian — Software Developer",
   description:
-    "Creative developer portfolio of Lathika Kotian — Frontend & Full Stack Developer crafting interactive web experiences, scalable applications, and clean interfaces.",
-  targetRoles: ["Frontend Developer", "Full Stack Developer"],
-  // Place your PDF in public/resume/lathika-kotian-resume.pdf and update this to "/resume/lathika-kotian-resume.pdf"
+    "I'm a Software Developer focused on building modern, responsive, and user-friendly web applications. Working with Angular, Next.js, Express.js, RabbitMQ, PostgreSQL, and microservices-based architectures.",
+  targetRoles: [
+    "Software Developer",
+    "Frontend Developer",
+    "Full Stack Developer",
+  ],
   resumePath: null,
-  // Set true only when you want a live availability badge displayed in the Hero
   availabilityConfirmed: false,
   availabilityLabel: null,
   socialLinks,

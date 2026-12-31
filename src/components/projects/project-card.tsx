@@ -25,15 +25,19 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
 
       <div className="flex flex-1 flex-col gap-4 p-6">
         <div className="flex items-center justify-between gap-2 font-mono text-xs uppercase">
-          <span style={{ color: project.accentHex }}>{project.index}</span>
-          <span className="text-muted-foreground">{project.categoryLabel}</span>
+          <span style={{ color: project.accentHex }}>
+            {project.statusLabel}
+          </span>
+          <span className="text-muted-foreground">
+            {project.organization ?? project.classificationLabel}
+          </span>
         </div>
 
         <div className="space-y-2">
           <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
             <Link
               href={`/projects/${project.slug}`}
-              className="inline-flex items-start gap-1.5 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+              className="stretched-link inline-flex items-start gap-1.5 focus-visible:outline-none"
             >
               <span>{project.title}</span>
               <ArrowUpRight

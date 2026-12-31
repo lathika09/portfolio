@@ -30,7 +30,7 @@ function BrowserFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl border border-border bg-[#0c111c] shadow-2xl shadow-black/50">
+    <div className="shadow-editorial relative w-full overflow-hidden rounded-2xl border border-border bg-chrome transition-colors">
       <div className="flex items-center justify-between border-b border-border bg-card/90 px-4 py-2.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="size-2.5 rounded-full bg-border" />
@@ -40,10 +40,10 @@ function BrowserFrame({
             style={{ backgroundColor: accent }}
           />
         </div>
-        <div className="mx-3 flex-1 truncate rounded-md border border-border/80 bg-background/80 px-3 py-1 text-center font-mono text-[10px] text-muted-foreground">
+        <div className="mx-3 flex-1 truncate rounded-md border border-border/80 bg-background/80 px-3 py-1 text-center font-mono text-micro text-muted-foreground">
           {url}
         </div>
-        <span className="font-mono text-[10px] text-muted-foreground uppercase">
+        <span className="font-mono text-micro text-muted-foreground uppercase">
           UI Preview
         </span>
       </div>
@@ -66,7 +66,7 @@ function PhoneFrame({
   return (
     <div
       className={cn(
-        "relative flex w-full max-w-[232px] flex-col overflow-hidden rounded-[1.75rem] border border-border bg-[#0b101b] p-3 shadow-2xl shadow-black/60",
+        "shadow-editorial relative flex w-full max-w-phone flex-col overflow-hidden rounded-device border border-border bg-device p-3 transition-colors",
         className,
       )}
     >
@@ -101,20 +101,20 @@ function VolunteerConnectMockup({ accent }: { accent: string }) {
               <p className="font-heading text-xs font-semibold text-foreground">
                 Role-Based Access
               </p>
-              <p className="font-mono text-[10px] text-muted-foreground">
+              <p className="font-mono text-micro text-muted-foreground">
                 PostgreSQL · React · Tailwind
               </p>
             </div>
           </div>
 
-          <div className="flex rounded-lg border border-border bg-background p-0.5 font-mono text-[10px]">
+          <div className="flex rounded-lg border border-border bg-background p-0.5 font-mono text-micro">
             <button
               type="button"
               onClick={() => setRole("volunteer")}
               className={cn(
                 "rounded-md px-2.5 py-1 uppercase transition-colors",
                 role === "volunteer"
-                  ? "bg-highlight font-semibold text-[#090B12]"
+                  ? "bg-highlight font-semibold text-highlight-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -126,7 +126,7 @@ function VolunteerConnectMockup({ accent }: { accent: string }) {
               className={cn(
                 "rounded-md px-2.5 py-1 uppercase transition-colors",
                 role === "ngo"
-                  ? "bg-highlight font-semibold text-[#090B12]"
+                  ? "bg-highlight font-semibold text-highlight-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -138,7 +138,7 @@ function VolunteerConnectMockup({ accent }: { accent: string }) {
         {/* Dynamic content */}
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-2.5 rounded-xl border border-border bg-card/70 p-3.5">
-            <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+            <p className="font-mono text-micro tracking-wider text-muted-foreground uppercase">
               {role === "volunteer" ? "Participation Log" : "Activity Manager"}
             </p>
             {(role === "volunteer"
@@ -158,9 +158,9 @@ function VolunteerConnectMockup({ accent }: { accent: string }) {
             ))}
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-xl border border-highlight/30 bg-highlight/[0.06] p-3.5">
+          <div className="flex flex-col justify-between gap-3 rounded-xl border border-highlight/30 bg-highlight/5 p-3.5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] tracking-wider text-highlight uppercase">
+              <span className="font-mono text-micro tracking-wider text-highlight uppercase">
                 Certificate Module
               </span>
               <Award className="size-4 text-highlight" aria-hidden="true" />
@@ -171,7 +171,7 @@ function VolunteerConnectMockup({ accent }: { accent: string }) {
                   ? "Digital Certificate Ready"
                   : "Issue Verified Certificates"}
               </p>
-              <p className="font-mono text-[10px] text-muted-foreground">
+              <p className="font-mono text-micro text-muted-foreground">
                 Linked to verified participation records
               </p>
             </div>
@@ -191,7 +191,7 @@ function IndiaCorporatesMockup({ accent }: { accent: string }) {
             <span className="font-heading text-xs font-semibold text-foreground">
               IndiaCorporates
             </span>
-            <div className="flex gap-2 font-mono text-[10px] text-muted-foreground">
+            <div className="flex gap-2 font-mono text-micro text-muted-foreground">
               <span>Tools</span>
               <span>Services</span>
               <span className="text-accent">Figma → UI</span>
@@ -199,17 +199,17 @@ function IndiaCorporatesMockup({ accent }: { accent: string }) {
           </div>
 
           <div className="rounded-xl border border-accent/25 bg-accent/[0.08] p-4">
-            <p className="font-mono text-[10px] tracking-wider text-accent uppercase">
-              Sharpsuite Internship
+            <p className="font-mono text-micro tracking-wider text-accent uppercase">
+              SharpSuite · Previous Project
             </p>
             <p className="mt-1 font-heading text-base font-semibold text-foreground">
-              Responsive Public Website
+              Home · About · Services · Tools
             </p>
             <div className="mt-3 grid grid-cols-3 gap-2">
               {["Tools", "Services", "Pages"].map((block) => (
                 <div
                   key={block}
-                  className="rounded-lg border border-border bg-card/90 p-2 text-center font-mono text-[10px] text-muted-foreground"
+                  className="rounded-lg border border-border bg-card/90 p-2 text-center font-mono text-micro text-muted-foreground"
                 >
                   {block}
                 </div>
@@ -220,7 +220,7 @@ function IndiaCorporatesMockup({ accent }: { accent: string }) {
           <div className="grid grid-cols-2 gap-2.5">
             <div className="flex items-center gap-2 rounded-lg border border-border bg-card/60 p-2.5">
               <Layers className="size-3.5 text-accent" aria-hidden="true" />
-              <span className="font-mono text-[10px] text-foreground">
+              <span className="font-mono text-micro text-foreground">
                 Design Fidelity
               </span>
             </div>
@@ -229,7 +229,7 @@ function IndiaCorporatesMockup({ accent }: { accent: string }) {
                 className="size-3.5 text-highlight"
                 aria-hidden="true"
               />
-              <span className="font-mono text-[10px] text-foreground">
+              <span className="font-mono text-micro text-foreground">
                 Multi-viewport
               </span>
             </div>
@@ -241,13 +241,13 @@ function IndiaCorporatesMockup({ accent }: { accent: string }) {
       <PhoneFrame
         accent={accent}
         title="Mobile View"
-        className="hidden shrink-0 sm:mb-[-12px] sm:-ml-16 sm:flex sm:w-[156px]"
+        className="hidden shrink-0 sm:-mb-3 sm:-ml-16 sm:flex sm:w-phone-sm"
       >
         <div className="rounded-lg border border-accent/30 bg-accent/10 p-2">
-          <p className="font-mono text-[9px] text-accent uppercase">
+          <p className="font-mono text-nano text-accent uppercase">
             Responsive
           </p>
-          <p className="mt-0.5 text-[10px] font-medium text-foreground">
+          <p className="mt-0.5 text-micro font-medium text-foreground">
             Tools &amp; Services
           </p>
         </div>
@@ -263,21 +263,21 @@ function IndiaCorporatesMockup({ accent }: { accent: string }) {
 
 function RestEZMockup({ accent }: { accent: string }) {
   return (
-    <div className="bg-tech-grid-fine flex items-center justify-center gap-4 rounded-2xl border border-border bg-[#0c111c] p-6 sm:gap-6 sm:p-8">
+    <div className="bg-tech-grid-fine shadow-editorial flex items-center justify-center gap-4 rounded-2xl border border-border bg-chrome p-6 transition-colors sm:gap-6 sm:p-8">
       <PhoneFrame accent={accent} title="RestEZ Map">
         <div className="bg-tech-grid-fine relative h-32 overflow-hidden rounded-xl border border-primary/30 bg-surface p-2">
-          <div className="absolute top-5 left-6 flex items-center gap-1 rounded-full border border-highlight/50 bg-background px-2 py-0.5 font-mono text-[9px] text-highlight">
+          <div className="absolute top-5 left-6 flex items-center gap-1 rounded-full border border-highlight/50 bg-background px-2 py-0.5 font-mono text-nano text-highlight">
             <MapPin className="size-2.5" aria-hidden="true" />
             <span>Near You</span>
           </div>
-          <div className="absolute right-5 bottom-6 size-3 rounded-full bg-primary shadow-[0_0_16px_#7C3AED]" />
+          <div className="absolute right-5 bottom-6 size-3 rounded-full bg-primary shadow-node-glow" />
           <div className="absolute bottom-3 left-4 size-2.5 rounded-full bg-accent" />
         </div>
         <div className="rounded-lg border border-border bg-card/90 p-2.5">
-          <p className="font-heading text-[11px] font-semibold text-foreground">
+          <p className="font-heading text-label font-semibold text-foreground">
             Live Geolocation
           </p>
-          <p className="font-mono text-[9px] text-muted-foreground">
+          <p className="font-mono text-nano text-muted-foreground">
             Flutter · Dart · Firebase
           </p>
         </div>
@@ -299,12 +299,12 @@ function RestEZMockup({ accent }: { accent: string }) {
             ))}
             <Star className="size-3 text-border" aria-hidden="true" />
           </div>
-          <p className="text-[10px] leading-relaxed text-muted-foreground">
+          <p className="text-micro leading-relaxed text-muted-foreground">
             Facility details, ratings &amp; community reviews synced with
             Firebase.
           </p>
         </div>
-        <div className="space-y-1.5 rounded-xl border border-border bg-surface p-2.5 font-mono text-[9px] text-muted-foreground">
+        <div className="space-y-1.5 rounded-xl border border-border bg-surface p-2.5 font-mono text-nano text-muted-foreground">
           <div className="flex justify-between">
             <span>Info Panel</span>
             <span className="text-highlight">Synced</span>
@@ -321,21 +321,21 @@ function RestEZMockup({ accent }: { accent: string }) {
 
 function MediWiseMockup({ accent }: { accent: string }) {
   return (
-    <div className="bg-tech-grid-fine flex items-center justify-center gap-4 rounded-2xl border border-border bg-[#0c111c] p-6 sm:gap-6 sm:p-8">
+    <div className="bg-tech-grid-fine shadow-editorial flex items-center justify-center gap-4 rounded-2xl border border-border bg-chrome p-6 transition-colors sm:gap-6 sm:p-8">
       <PhoneFrame accent={accent} title="Patient View">
         <div className="flex items-center gap-2 rounded-xl border border-sky-400/30 bg-sky-400/10 p-2.5">
           <Calendar className="size-4 text-sky-400" aria-hidden="true" />
           <div>
-            <p className="font-heading text-[11px] font-semibold text-foreground">
+            <p className="font-heading text-label font-semibold text-foreground">
               Appointments
             </p>
-            <p className="font-mono text-[9px] text-muted-foreground">
+            <p className="font-mono text-nano text-muted-foreground">
               Structured scheduling
             </p>
           </div>
         </div>
         <div className="space-y-1.5 rounded-xl border border-border bg-card/90 p-2.5">
-          <div className="flex items-center gap-1.5 font-mono text-[9px] text-sky-300 uppercase">
+          <div className="flex items-center gap-1.5 font-mono text-nano text-sky-300 uppercase">
             <FileText className="size-3" aria-hidden="true" />
             <span>Prescriptions</span>
           </div>
@@ -352,20 +352,20 @@ function MediWiseMockup({ accent }: { accent: string }) {
         <div className="flex items-center gap-2 rounded-xl border border-primary/35 bg-primary/10 p-2.5">
           <Stethoscope className="size-4 text-primary" aria-hidden="true" />
           <div>
-            <p className="font-heading text-[11px] font-semibold text-foreground">
+            <p className="font-heading text-label font-semibold text-foreground">
               Care Flows
             </p>
-            <p className="font-mono text-[9px] text-muted-foreground">
+            <p className="font-mono text-nano text-muted-foreground">
               Patient interactions
             </p>
           </div>
         </div>
         <div className="space-y-1.5 rounded-xl border border-border bg-surface p-2.5">
-          <div className="flex items-center justify-between font-mono text-[9px]">
+          <div className="flex items-center justify-between font-mono text-nano">
             <span className="text-muted-foreground">Records</span>
             <span className="text-highlight">Accessible</span>
           </div>
-          <div className="flex items-center justify-between font-mono text-[9px]">
+          <div className="flex items-center justify-between font-mono text-nano">
             <span className="text-muted-foreground">Platform</span>
             <span className="text-foreground">Android</span>
           </div>
@@ -390,7 +390,7 @@ function LatZioMockup({ accent }: { accent: string }) {
               <div className="h-1.5 w-10 rounded bg-muted-foreground/50" />
             </div>
           </div>
-          <div className="space-y-1.5 pt-2 font-mono text-[10px] text-muted-foreground">
+          <div className="space-y-1.5 pt-2 font-mono text-micro text-muted-foreground">
             <div className="rounded bg-card px-2 py-1 text-foreground">
               Feed
             </div>
@@ -402,14 +402,14 @@ function LatZioMockup({ accent }: { accent: string }) {
         <div className="space-y-2.5 sm:col-span-8">
           <div className="space-y-2.5 rounded-xl border border-purple-400/25 bg-card/85 p-3.5">
             <div className="flex h-14 items-end rounded-lg border border-border/80 bg-gradient-to-br from-primary/20 via-surface to-accent/15 p-3">
-              <span className="font-mono text-[10px] text-purple-200 uppercase">
+              <span className="font-mono text-micro text-purple-200 uppercase">
                 Social Feed Concept View
               </span>
             </div>
             <div className="flex items-center gap-4 text-muted-foreground">
               <Heart className="size-3.5 text-purple-400" aria-hidden="true" />
               <MessageSquare className="size-3.5" aria-hidden="true" />
-              <span className="ml-auto font-mono text-[10px]">Web App</span>
+              <span className="ml-auto font-mono text-micro">Web App</span>
             </div>
           </div>
         </div>
@@ -430,7 +430,7 @@ function LibraryMockup({ accent }: { accent: string }) {
       <div className="space-y-3 font-mono text-xs">
         <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-muted-foreground">
           <Search className="size-3.5 text-accent" aria-hidden="true" />
-          <span className="text-[11px]">
+          <span className="text-label">
             search book_records &amp; student_ids...
           </span>
         </div>
@@ -439,7 +439,7 @@ function LibraryMockup({ accent }: { accent: string }) {
           {rows.map((row) => (
             <div
               key={row.id}
-              className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-[11px]"
+              className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-label"
             >
               <div className="flex items-center gap-2.5">
                 <BookOpen className="size-3.5 text-accent" aria-hidden="true" />
@@ -448,11 +448,59 @@ function LibraryMockup({ accent }: { accent: string }) {
                   {row.title}
                 </span>
               </div>
-              <span className="rounded border border-accent/35 bg-accent/10 px-2 py-0.5 text-[10px] text-accent">
+              <span className="rounded border border-accent/35 bg-accent/10 px-2 py-0.5 text-micro text-accent">
                 {row.state}
               </span>
             </div>
           ))}
+        </div>
+      </div>
+    </BrowserFrame>
+  );
+}
+
+function InvoCretoMockup({ accent }: { accent: string }) {
+  return (
+    <BrowserFrame url="invocreto.com" accent={accent}>
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-3">
+          <div className="space-y-0.5">
+            <p className="font-mono text-micro tracking-label text-highlight uppercase">
+              Software Developer · Current Project
+            </p>
+            <p className="font-heading text-sm font-semibold text-foreground">
+              Invocreto — Invoicing &amp; Business Software
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/35 bg-highlight/10 px-2.5 py-1 font-mono text-micro text-highlight uppercase">
+            <span className="size-1.5 rounded-full bg-highlight" />
+            Current
+          </span>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            { label: "Frontend", value: "Angular" },
+            { label: "Services", value: "Express.js" },
+            { label: "Messaging", value: "RabbitMQ" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl border border-border bg-card p-3.5"
+            >
+              <p className="font-mono text-micro text-muted-foreground uppercase">
+                {item.label}
+              </p>
+              <p className="mt-1 truncate font-heading text-sm font-semibold text-foreground">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-xl border border-highlight/25 bg-highlight/5 p-3.5 font-mono text-label text-muted-foreground">
+          UI from Figma · Angular frontend · Express.js APIs · RabbitMQ in
+          microservices.
         </div>
       </div>
     </BrowserFrame>
@@ -467,6 +515,8 @@ export function ProjectMockup({
   accent: string;
 }) {
   switch (type) {
+    case "invocreto":
+      return <InvoCretoMockup accent={accent} />;
     case "volunteerconnect":
       return <VolunteerConnectMockup accent={accent} />;
     case "indiacorporates":

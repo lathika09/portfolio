@@ -6,8 +6,10 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
+import { LKLogo } from "@/components/brand/lk-logo";
 import { Container } from "@/components/layout/container";
 import { useSmoothScroll } from "@/components/layout/smooth-scroll-provider";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { siteConfig } from "@/data/experience";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +17,8 @@ const navItems = [
   { href: "/#about", sectionId: "about", label: "About" },
   { href: "/#skills", sectionId: "skills", label: "Skills" },
   { href: "/#experience", sectionId: "experience", label: "Experience" },
-  { href: "/#projects", sectionId: "projects", label: "Work" },
+  { href: "/#achievements", sectionId: "achievements", label: "Achievements" },
+  { href: "/#projects", sectionId: "projects", label: "Projects" },
   { href: "/#contact", sectionId: "contact", label: "Contact" },
 ] as const;
 
@@ -81,8 +84,8 @@ export function Navbar() {
     setMobileOpen(false);
     if (isHome) {
       event.preventDefault();
+      window.history.pushState(null, "", href);
       scrollToTarget(`#${sectionId}`);
-      window.history.replaceState(null, "", href);
     }
   };
 
@@ -91,13 +94,13 @@ export function Navbar() {
       className={cn(
         "fixed top-0 right-0 left-0 z-40 transition-colors duration-300",
         scrolled || mobileOpen
-          ? "border-b border-border/90 bg-background/88 backdrop-blur-md"
+          ? "border-b border-border/90 bg-background/85 backdrop-blur-md"
           : "border-b border-transparent bg-transparent",
       )}
     >
       <Container
         size="wide"
-        className="flex h-[72px] items-center justify-between gap-4"
+        className="flex h-nav items-center justify-between gap-4"
       >
         <Link
           href="/"
@@ -111,22 +114,12 @@ export function Navbar() {
           }}
           className="group inline-flex items-center gap-2.5 text-foreground"
         >
-          <span className="relative flex size-8 items-center justify-center rounded-lg border border-border bg-card font-mono text-xs font-semibold text-highlight transition-colors group-hover:border-highlight/60">
-            LK
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-heading text-sm font-semibold tracking-tight text-foreground">
-              {siteConfig.name}
-            </span>
-            <span className="mt-1 hidden font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase sm:block">
-              Full Stack Dev
-            </span>
-          </span>
+          <LKLogo name={siteConfig.name} subtitle="Software Developer" />
         </Link>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {navItems.map((item) => {
             const isActive = currentActiveSection === item.sectionId;
@@ -146,7 +139,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full border border-border bg-card"
+                    className="absolute inset-0 -z-10 rounded-full border border-border bg-card shadow-sm"
                   />
                 ) : null}
                 <span>{item.label}</span>
@@ -155,35 +148,39 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeToggle />
           <Link
             href="/projects"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-4 font-mono text-xs font-medium tracking-wider text-foreground uppercase transition-colors hover:border-highlight/60 hover:text-highlight"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-4 font-mono text-xs font-medium tracking-wider text-foreground uppercase transition-colors hover:border-highlight/60 hover:text-highlight"
           >
-            <span>All Projects</span>
+            <span>Explore Projects</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         </div>
 
-        <button
-          type="button"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-card text-foreground md:hidden"
-        >
-          {mobileOpen ? (
-            <X className="size-5" aria-hidden="true" />
-          ) : (
-            <Menu className="size-5" aria-hidden="true" />
-          )}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground"
+          >
+            {mobileOpen ? (
+              <X className="size-4" aria-hidden="true" />
+            ) : (
+              <Menu className="size-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </Container>
 
       {/* Hairline scroll progress bar */}
       <div
         aria-hidden="true"
-        className="pointer-events-none h-px w-full bg-transparent"
+        className="pointer-events-none h-0.5 w-full bg-transparent"
       >
         <div
           className="h-full origin-left bg-gradient-to-r from-primary via-accent to-highlight transition-transform duration-150 ease-out"
@@ -221,7 +218,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs font-medium tracking-wider text-highlight uppercase"
               >
-                <span>Browse All Projects</span>
+                <span>Explore Projects</span>
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </Container>

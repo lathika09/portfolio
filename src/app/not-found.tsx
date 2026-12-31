@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <section className="bg-tech-grid-fine flex min-h-[75dvh] items-center bg-background pt-28 pb-20">
+    <section className="bg-tech-grid-fine flex min-h-screen items-center bg-background pt-28 pb-20">
       <Container size="narrow" className="space-y-8 text-center">
-        <p className="font-mono text-xs tracking-[0.22em] text-highlight uppercase">
+        <p className="font-mono text-xs tracking-wide-code text-highlight uppercase">
           Error 404 // Route Not Found
         </p>
         <h1 className="text-display-hero font-heading font-semibold text-foreground">
@@ -23,7 +23,7 @@ export default function NotFound() {
           <Button
             asChild
             size="lg"
-            className="rounded-full bg-highlight font-mono text-xs font-semibold tracking-wider text-[#090B12] uppercase hover:bg-highlight/90"
+            className="rounded-full bg-highlight font-mono text-xs font-semibold tracking-wider text-highlight-foreground uppercase hover:bg-highlight/90"
           >
             <Link href="/">
               <ArrowLeft aria-hidden="true" />
@@ -36,7 +36,7 @@ export default function NotFound() {
             size="lg"
             className="rounded-full font-mono text-xs tracking-wider uppercase"
           >
-            <Link href="/projects">Browse Projects</Link>
+            <Link href="/projects">Explore Projects</Link>
           </Button>
         </div>
       </Container>

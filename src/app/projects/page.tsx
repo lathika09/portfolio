@@ -1,25 +1,48 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft, Building2, Code2 } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { EditorialSectionHeader } from "@/components/layout/section-header";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Button } from "@/components/ui/button";
-import { getAllProjects, upcomingProjects } from "@/data/projects";
+import { personalProjects, professionalProjects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Full archive of frontend, full-stack, mobile, and Python engineering projects by Lathika Kotian.",
+    "Professional company projects at SharpSuite Business Solutions LLP and independently developed personal projects by Lathika Kotian.",
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "Projects | Lathika Kotian",
+    description:
+      "Professional company projects at SharpSuite Business Solutions LLP and independently developed personal projects by Lathika Kotian.",
+    url: "/projects",
+    type: "website",
+    images: [
+      {
+        url: "/images/og/og-banner.jpg",
+        width: 1733,
+        height: 907,
+        alt: "Lathika Kotian — Software Developer Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | Lathika Kotian",
+    description:
+      "Professional company projects at SharpSuite Business Solutions LLP and independently developed personal projects by Lathika Kotian.",
+    images: ["/images/og/og-banner.jpg"],
+  },
 };
 
 export default function ProjectsPage() {
-  const allProjects = getAllProjects();
-
   return (
     <section className="bg-tech-grid-fine relative bg-background pt-32 pb-24 sm:pt-36 sm:pb-32">
-      <Container size="wide" className="space-y-16">
+      <Container size="wide" className="space-y-20">
         <div className="space-y-8">
           <Button
             asChild
@@ -34,35 +57,57 @@ export default function ProjectsPage() {
           </Button>
 
           <EditorialSectionHeader
-            index="ARCHIVE"
-            label={`${allProjects.length} Case Studies`}
-            title="Selected Engineering Work"
-            description="Detailed walkthroughs covering problem framing, solution architecture, contributions, challenges, and interface previews across web, mobile, and Python applications."
+            index="SELECTED PROJECTS"
+            label={`${professionalProjects.length + personalProjects.length} Projects`}
+            title="Projects"
+            description="Organized into Professional Projects at SharpSuite Business Solutions LLP and independently developed Personal Projects."
           />
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {allProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
+        {/* Professional Projects */}
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+            <h2 className="inline-flex items-center gap-2 font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+              <Building2 className="size-5 text-highlight" aria-hidden="true" />
+              <span>Professional Projects</span>
+            </h2>
+            <span className="font-mono text-xs text-muted-foreground">
+              SharpSuite Business Solutions LLP
+            </span>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2">
+            {professionalProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-dashed border-border bg-surface/70 p-6 sm:p-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1">
-              <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
-                <Clock className="size-3.5 text-highlight" aria-hidden="true" />
-                <span>Upcoming</span>
-              </p>
+        {/* Personal Projects */}
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+            <h2 className="inline-flex items-center gap-2 font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+              <Code2 className="size-5 text-accent" aria-hidden="true" />
+              <span>Personal Projects</span>
+            </h2>
+            <span className="font-mono text-xs text-muted-foreground">
+              Independently developed
+            </span>
+          </div>
+
+          {personalProjects.length > 0 ? (
+            <div className="grid gap-8 md:grid-cols-2">
+              {personalProjects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-border bg-surface p-10 text-center">
               <p className="text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">
-                  {upcomingProjects.map((u) => u.name).join(" and ")}
-                </span>{" "}
-                are currently in development and will be published here once
-                implementation is complete.
+                Personal projects will be added here as they are completed.
               </p>
             </div>
-          </div>
+          )}
         </div>
       </Container>
     </section>

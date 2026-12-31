@@ -158,16 +158,32 @@ npm run build
 npm run start
 ```
 
-## Deploying to Vercel
+## Production Deployment (GitHub + Vercel + GoDaddy)
 
-1. Push the repository to GitHub, GitLab, or Bitbucket.
-2. Import the repository in the [Vercel Dashboard](https://vercel.com/new).
-3. Vercel automatically detects Next.js and uses:
-   - **Install Command:** `npm install`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `.next` (default)
-4. Configure Environment Variables in **Project Settings → Environment Variables** (`NEXT_PUBLIC_SITE_URL`, and server-only contact variables once the email provider is connected).
-5. Deploy. Subsequent pushes to the main branch trigger automatic production builds and preview deployments for pull requests.
+Use GitHub for source control and CI, Vercel for preview/production hosting, and GoDaddy only for domain registration and DNS. Vercel's Git integration performs deployments; no separate hosting provider, GitHub deploy token, or paid SSL certificate is needed.
+
+### 1. Push the project to GitHub
+
+Create a GitHub repository and push this project, including `package-lock.json`. The included GitHub Actions workflow at [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs type checking, linting, formatting checks, and a production build on pull requests and pushes to `main`.
+
+### 2. Connect GitHub to Vercel
+
+1. Import the GitHub repository from the [Vercel Dashboard](https://vercel.com/new) and enable its Git integration.
+2. Keep the detected Next.js settings and npm install/build defaults (`npm install` and `npm run build`).
+3. Set `NEXT_PUBLIC_SITE_URL` in **Project Settings → Environment Variables** to the eventual canonical HTTPS URL, for example `https://your-domain.com`. Apply it to Production and Preview; use the production domain for both so generated canonical and social metadata stays consistent.
+4. Add any email-provider or rate-limit secrets only when those services are configured. Keep secrets server-only and do not put them in GitHub Actions or variables prefixed with `NEXT_PUBLIC_`.
+5. Deploy. Vercel creates preview deployments for pull requests and production deployments from the configured production branch (normally `main`).
+
+### 3. Connect the GoDaddy domain
+
+1. In Vercel, open the project **Settings → Domains**, add the root domain and (if desired) its `www` variant, then choose the canonical/redirect behavior.
+2. In GoDaddy's DNS management for the domain, add or update the records exactly as Vercel displays for that domain. DNS targets can vary, so use Vercel's current instructions rather than copying fixed IPs from a guide. Remove conflicting records only when Vercel identifies them as conflicts.
+3. Wait for DNS propagation and Vercel domain verification. Vercel provisions and renews SSL automatically once the domain is correctly pointed and verified.
+4. Confirm the site loads at the canonical HTTPS domain, then make sure `NEXT_PUBLIC_SITE_URL` matches it in Vercel and redeploy if that value changed.
+
+### CI and deployments
+
+GitHub Actions is responsible for quality checks only. Vercel's GitHub integration handles preview and production deployments after its own build succeeds, avoiding duplicate deployments and the need to store Vercel credentials in GitHub. Protect `main` with the CI status check if you want to require passing checks before merging.
 
 ## Next Steps Before Launch
 

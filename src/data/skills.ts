@@ -4,94 +4,141 @@ export const skillCategoryMeta: Record<
   SkillCategory,
   { label: string; shortLabel: string; accent: string; summary: string }
 > = {
+  languages: {
+    label: "Programming Languages",
+    shortLabel: "Languages",
+    accent: "#F59E0B",
+    summary: "Core languages used across web, scripting, and OOP applications.",
+  },
   frontend: {
-    label: "Frontend Engineering",
+    label: "Frontend Development",
     shortLabel: "Frontend",
-    accent: "#3B82F6",
-    summary: "Crafting responsive, accessible, interactive user interfaces.",
+    accent: "#60A5FA",
+    summary: "Building responsive, accessible, modern user interfaces.",
   },
   backend: {
-    label: "Backend & Programming",
+    label: "Backend Development",
     shortLabel: "Backend",
-    accent: "#7C3AED",
-    summary: "Application logic, API integration, and server-side thinking.",
+    accent: "#A78BFA",
+    summary: "Server-side application logic and Express.js services.",
+  },
+  apis: {
+    label: "API Technologies",
+    shortLabel: "APIs",
+    accent: "#38BDF8",
+    summary: "Frontend-to-backend integration with REST APIs and GraphQL.",
   },
   database: {
     label: "Databases",
-    shortLabel: "Database",
+    shortLabel: "Databases",
     accent: "#3FFFA3",
-    summary: "Structured relational schemas and flexible document storage.",
+    summary: "Relational data modeling and SQL storage systems.",
+  },
+  baas: {
+    label: "BaaS (Backend as a Service)",
+    shortLabel: "BaaS",
+    accent: "#FB923C",
+    summary: "Managed backend services for real-time and mobile apps.",
+  },
+  orm: {
+    label: "ORM",
+    shortLabel: "ORM",
+    accent: "#34D399",
+    summary: "Object-relational mapping for relational databases.",
+  },
+  architecture: {
+    label: "Architecture & Messaging",
+    shortLabel: "Architecture",
+    accent: "#818CF8",
+    summary:
+      "Practical project exposure to microservices architecture and RabbitMQ messaging.",
+  },
+  templating: {
+    label: "Templating",
+    shortLabel: "Templating",
+    accent: "#E879F9",
+    summary: "Dynamic HTML templates for generated PDFs and emails.",
   },
   tools: {
-    label: "Developer Tooling",
-    shortLabel: "Tools",
+    label: "Tools & Design",
+    shortLabel: "Tools & Design",
     accent: "#94A3B8",
-    summary: "Version control, debugging, API testing, and containerization.",
+    summary: "Version control, containerization, and UI/UX design.",
+  },
+  other: {
+    label: "Other",
+    shortLabel: "Other",
+    accent: "#2DD4BF",
+    summary: "Search engine optimization and web discoverability.",
   },
 };
 
+/**
+ * Exact verified technical skills table — no invented proficiency bars or scores.
+ */
 export const skills: Skill[] = [
-  // Frontend
-  {
-    id: "html",
-    name: "HTML",
-    category: "frontend",
-    role: "Semantic Structure",
-    description:
-      "Accessible, semantic markup forming the foundation of SEO-friendly and screen-reader-ready web interfaces.",
-    relatedProjects: ["IndiaCorporates", "LatZio"],
-    connections: ["css", "javascript", "react"],
-  },
-  {
-    id: "css",
-    name: "CSS",
-    category: "frontend",
-    role: "Layout & Visual Systems",
-    description:
-      "Responsive Flexbox/Grid layouts, custom properties, fluid typography, and motion-aware styling.",
-    relatedProjects: ["IndiaCorporates", "VolunteerConnect"],
-    connections: ["html", "tailwind", "javascript"],
-  },
+  // Programming Languages
   {
     id: "javascript",
     name: "JavaScript",
-    category: "frontend",
-    role: "Client & Full-Stack Logic",
+    category: "languages",
+    role: "Programming Language",
     description:
-      "Core ES6+ programming powering interactive interfaces, asynchronous API calls, and dynamic web apps.",
-    relatedProjects: ["VolunteerConnect", "LatZio", "IndiaCorporates"],
-    connections: ["html", "react", "nextjs", "apis"],
+      "Core ES6+ language powering frontend applications, API integration, and backend logic.",
+    relatedProjects: ["Invocreto", "IndiaCorporates", "VolunteerConnect"],
+    connections: ["angular", "react", "nextjs", "expressjs", "rest-api"],
+  },
+  {
+    id: "python",
+    name: "Python",
+    category: "languages",
+    role: "Programming Language",
+    description:
+      "Used for structured record management applications and backend programming logic.",
+    relatedProjects: ["Library Management System"],
+    connections: ["mysql", "postgresql"],
+  },
+  {
+    id: "java",
+    name: "Java",
+    category: "languages",
+    role: "Programming Language",
+    description:
+      "Object-oriented programming fundamentals and structured application development.",
+    relatedProjects: ["MediWise"],
+    connections: ["mysql", "rest-api"],
+  },
+
+  // Frontend Development
+  {
+    id: "angular",
+    name: "Angular",
+    category: "frontend",
+    role: "Frontend Framework",
+    description:
+      "Developing responsive, reusable frontend interfaces and API-connected components on Invocreto.",
+    relatedProjects: ["Invocreto"],
+    connections: ["javascript", "rest-api", "expressjs", "figma"],
   },
   {
     id: "react",
-    name: "React",
+    name: "React.js",
     category: "frontend",
-    role: "Component UI Architecture",
+    role: "UI Library",
     description:
-      "Modular component design, state management, role-based UI flows, and reusable design systems.",
-    relatedProjects: ["VolunteerConnect"],
-    connections: ["javascript", "nextjs", "tailwind", "apis"],
+      "Modular component architecture, state management, and role-based web dashboards.",
+    relatedProjects: ["VolunteerConnect", "Portfolio"],
+    connections: ["nextjs", "javascript", "tailwind", "rest-api"],
   },
   {
     id: "nextjs",
     name: "Next.js",
     category: "frontend",
-    role: "App Router Framework",
+    role: "React Web Framework",
     description:
-      "Server/client rendering architecture, dynamic routes, SEO metadata, and optimized web delivery.",
-    relatedProjects: ["Portfolio"],
-    connections: ["react", "tailwind", "apis", "postgresql"],
-  },
-  {
-    id: "angular",
-    name: "Angular",
-    category: "frontend",
-    role: "SPA Fundamentals",
-    note: "Basic",
-    description:
-      "Foundational familiarity with Angular's component-based architecture, routing, and TypeScript templates.",
-    relatedProjects: [],
-    connections: ["javascript", "html", "css"],
+      "App Router architecture, responsive pages, and SEO optimization on IndiaCorporates and this portfolio.",
+    relatedProjects: ["IndiaCorporates", "Portfolio"],
+    connections: ["react", "tailwind", "seo", "postgresql"],
   },
   {
     id: "tailwind",
@@ -99,112 +146,137 @@ export const skills: Skill[] = [
     category: "frontend",
     role: "Utility-First Styling",
     description:
-      "Rapid, consistent UI engineering with design tokens, responsive breakpoints, and clean dark-mode themes.",
+      "Consistent design tokens, responsive breakpoints, and Dark/Light theme styling.",
     relatedProjects: ["VolunteerConnect", "Portfolio"],
-    connections: ["css", "react", "nextjs"],
+    connections: ["react", "nextjs", "figma"],
   },
 
-  // Backend & Programming
+  // Backend Development
   {
-    id: "python",
-    name: "Python",
+    id: "expressjs",
+    name: "Express.js",
     category: "backend",
-    role: "Application & Script Engineering",
+    role: "Backend Framework",
     description:
-      "Structured backend logic, record management applications, and internship problem-solving projects.",
-    relatedProjects: ["Library Management System", "CodeClause"],
-    connections: ["apis", "mysql", "postgresql"],
-  },
-  {
-    id: "java",
-    name: "Java",
-    category: "backend",
-    role: "Object-Oriented Programming",
-    description:
-      "Strong OOP fundamentals, structured programming patterns, and Android/application-layer comprehension.",
-    relatedProjects: ["MediWise"],
-    connections: ["apis", "mysql"],
-  },
-  {
-    id: "apis",
-    name: "Backend & APIs",
-    category: "backend",
-    role: "Full-Stack Integration",
-    description:
-      "Connecting frontend interfaces with REST APIs, structured JSON payloads, validation, and authentication flows.",
-    relatedProjects: ["VolunteerConnect", "RestEZ", "MediWise"],
-    connections: [
-      "javascript",
-      "react",
-      "python",
-      "postgresql",
-      "mongodb",
-      "postman",
-    ],
+      "Worked with Express.js-based backend services on Invocreto supporting frontend API communication.",
+    relatedProjects: ["Invocreto"],
+    connections: ["javascript", "rest-api", "microservices", "rabbitmq"],
   },
 
-  // Database
+  // API Technologies
   {
-    id: "postgresql",
-    name: "PostgreSQL",
-    category: "database",
-    role: "Relational Data Modeling",
+    id: "rest-api",
+    name: "REST API Integration",
+    category: "apis",
+    role: "API Technology",
     description:
-      "Normalized relational tables, foreign-key relationships, and role/activity tracking queries.",
-    relatedProjects: ["VolunteerConnect"],
-    connections: ["apis", "python", "nextjs"],
+      "Connecting frontend components with backend APIs and structured request/response workflows.",
+    relatedProjects: ["Invocreto", "VolunteerConnect", "RestEZ"],
+    connections: ["angular", "react", "expressjs", "graphql"],
   },
+  {
+    id: "graphql",
+    name: "GraphQL",
+    category: "apis",
+    role: "API Query Language",
+    description:
+      "Structured schema-based API querying for flexible frontend data fetching.",
+    relatedProjects: [],
+    connections: ["rest-api", "expressjs", "react"],
+  },
+
+  // Databases
   {
     id: "mysql",
     name: "MySQL",
     category: "database",
-    role: "Structured SQL Systems",
+    role: "Relational Database",
     description:
-      "Core SQL querying, CRUD schema design, indexing fundamentals, and academic record management.",
+      "Structured SQL querying, relational schema design, and record management.",
     relatedProjects: ["Library Management System"],
-    connections: ["python", "java", "apis"],
+    connections: ["postgresql", "python", "java"],
   },
   {
-    id: "mongodb",
-    name: "MongoDB",
+    id: "postgresql",
+    name: "PostgreSQL",
     category: "database",
-    role: "Document Data Storage",
+    role: "Relational Database",
     description:
-      "Flexible schema modeling for modern web applications and JSON-like document workflows.",
-    relatedProjects: ["LatZio"],
-    connections: ["apis", "javascript"],
+      "Normalized relational tables and structured data storage across VolunteerConnect and IndiaCorporates.",
+    relatedProjects: ["VolunteerConnect", "IndiaCorporates"],
+    connections: ["sequelize", "mysql", "nextjs"],
   },
 
-  // Tools
+  // BaaS
+  {
+    id: "firebase",
+    name: "Firebase",
+    category: "baas",
+    role: "Backend as a Service",
+    description:
+      "Cloud backend powering real-time restroom records, reviews, ratings, and moderation in RestEZ.",
+    relatedProjects: ["RestEZ"],
+    connections: ["rest-api", "javascript"],
+  },
+
+  // ORM
+  {
+    id: "sequelize",
+    name: "Sequelize",
+    category: "orm",
+    role: "Relational ORM",
+    note: "Project Tech",
+    description:
+      "ORM used alongside PostgreSQL in the IndiaCorporates project at SharpSuite.",
+    relatedProjects: ["IndiaCorporates"],
+    connections: ["postgresql", "expressjs"],
+  },
+
+  // Architecture & Messaging
+  {
+    id: "microservices",
+    name: "Microservices",
+    category: "architecture",
+    role: "Practical Project Exposure",
+    note: "Basic Familiarity",
+    description:
+      "Practical project exposure and basic familiarity working on Invocreto at SharpSuite — understanding communication between frontend and service-based backends.",
+    relatedProjects: ["Invocreto"],
+    connections: ["rabbitmq", "expressjs", "rest-api"],
+  },
+  {
+    id: "rabbitmq",
+    name: "RabbitMQ",
+    category: "architecture",
+    role: "Messaging Broker",
+    description:
+      "Worked with RabbitMQ as part of the messaging and service communication architecture on Invocreto.",
+    relatedProjects: ["Invocreto"],
+    connections: ["microservices", "expressjs"],
+  },
+
+  // Templating
+  {
+    id: "ejs",
+    name: "EJS (PDF and Email Templates)",
+    category: "templating",
+    role: "Server-Side Templating",
+    description:
+      "Dynamic embedded JavaScript templates for generating structured PDF documents and transactional emails.",
+    relatedProjects: [],
+    connections: ["expressjs", "javascript"],
+  },
+
+  // Tools & Design
   {
     id: "git",
     name: "Git",
     category: "tools",
     role: "Version Control",
     description:
-      "Clean branching workflows, commit hygiene, pull-request collaboration, and repository management.",
+      "Branching workflows, commit hygiene, and collaborative source code management.",
     relatedProjects: ["All Projects"],
-    connections: ["vscode", "docker"],
-  },
-  {
-    id: "vscode",
-    name: "VS Code",
-    category: "tools",
-    role: "Development Environment",
-    description:
-      "Primary editor configured with TypeScript diagnostics, linting, formatting, and debugging tools.",
-    relatedProjects: ["All Projects"],
-    connections: ["git", "postman"],
-  },
-  {
-    id: "postman",
-    name: "Postman",
-    category: "tools",
-    role: "API Testing & Debugging",
-    description:
-      "Inspecting HTTP requests, validating response schemas, and debugging backend endpoints.",
-    relatedProjects: ["VolunteerConnect", "RestEZ"],
-    connections: ["apis", "vscode"],
+    connections: ["docker", "figma"],
   },
   {
     id: "docker",
@@ -212,15 +284,44 @@ export const skills: Skill[] = [
     category: "tools",
     role: "Containerization",
     description:
-      "Reproducible development environments and foundational container workflows for full-stack apps.",
+      "Consistent development environments and container-based application workflows.",
     relatedProjects: [],
-    connections: ["git", "postgresql", "mongodb"],
+    connections: ["git", "microservices", "postgresql"],
+  },
+  {
+    id: "figma",
+    name: "Figma",
+    category: "tools",
+    role: "UI/UX Design",
+    description:
+      "Designing website UI layouts from scratch (IndiaCorporates) and translating Figma designs into frontend interfaces (Invocreto & IndiaCorporates).",
+    relatedProjects: ["IndiaCorporates", "Invocreto"],
+    connections: ["angular", "nextjs", "tailwind"],
+  },
+
+  // Other
+  {
+    id: "seo",
+    name: "SEO",
+    category: "other",
+    role: "Search Optimization",
+    description:
+      "Semantic HTML, metadata, performance optimization, and search visibility improvements contributed on IndiaCorporates.",
+    relatedProjects: ["IndiaCorporates", "Portfolio"],
+    connections: ["nextjs"],
   },
 ];
 
 export const skillCategories: SkillCategory[] = [
+  "languages",
   "frontend",
   "backend",
+  "apis",
   "database",
+  "baas",
+  "orm",
+  "architecture",
+  "templating",
   "tools",
+  "other",
 ];

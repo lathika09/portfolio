@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/sections/about-section";
+import { AchievementsSection } from "@/components/sections/achievements-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -12,6 +13,7 @@ export default function HomePage() {
       <AboutSection />
       <SkillsSection />
       <ExperienceSection />
+      <AchievementsSection />
       <ProjectsSection />
       <ContactSection />
     </>
