@@ -38,6 +38,7 @@ export function ContactSection() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ kind: "idle" });
   const [resumeHint, setResumeHint] = useState(false);
@@ -51,6 +52,7 @@ export function ContactSection() {
       email,
       subject,
       message,
+      website,
     });
 
     if (!parsed.success) {
@@ -127,12 +129,10 @@ export function ContactSection() {
     window.setTimeout(() => setResumeHint(false), 4500);
   };
 
-  const [headingStarted, setHeadingStarted] = useState(false);
-
   return (
     <section
       id="contact"
-      className="bg-tech-grid relative scroll-mt-nav overflow-x-clip bg-surface py-10 transition-colors sm:py-28 lg:py-32"
+      className="bg-tech-grid relative scroll-mt-nav overflow-x-clip bg-surface py-18 transition-colors"
     >
       <div
         aria-hidden="true"
@@ -141,49 +141,192 @@ export function ContactSection() {
 
       <Container size="wide" className="relative z-10 space-y-16">
         {/* Cinematic kinetic typography reveal */}
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-3 font-mono text-xs tracking-chapter uppercase">
-            <span className="text-highlight">06</span>
-            <span aria-hidden="true" className="h-px w-8 bg-border" />
-            <span className="text-muted-foreground">Start a conversation</span>
+        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-6 lg:col-span-8">
+            <div className="inline-flex items-center gap-3 font-mono text-xs tracking-chapter uppercase">
+              <span className="text-highlight">06</span>
+              <span aria-hidden="true" className="h-px w-8 bg-border" />
+              <span className="text-muted-foreground">
+                Start a conversation
+              </span>
+            </div>
+
+            <h2 className="text-display-contact font-heading font-semibold text-foreground uppercase">
+              {ENDING_LINES.map((line, idx) => (
+                <span key={line.text} className="block pb-1">
+                  <motion.span
+                    initial={
+                      reducedMotion
+                        ? false
+                        : {
+                            y: "110%",
+                            opacity: 0,
+                            filter: "blur(8px)",
+                          }
+                    }
+                    whileInView={{
+                      y: "0%",
+                      opacity: 1,
+                      filter: "blur(0px)",
+                    }}
+                    viewport={{
+                      once: true,
+                      amount: 0.3,
+                    }}
+                    transition={{
+                      duration: 0.9,
+                      delay: idx * 0.16,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`inline-block ${
+                      line.highlight ? "text-highlight" : ""
+                    }`}
+                  >
+                    {line.text}
+                  </motion.span>
+                </span>
+              ))}
+            </h2>
           </div>
 
-          <h2 className="text-display-contact font-heading font-semibold text-foreground uppercase">
-            {ENDING_LINES.map((line, idx) => (
-              <span key={line.text} className="block pb-1">
-                <motion.span
-                  initial={
-                    reducedMotion
-                      ? false
-                      : {
-                          y: "110%",
-                          opacity: 0,
-                          filter: "blur(8px)",
-                        }
-                  }
-                  whileInView={{
-                    y: "0%",
-                    opacity: 1,
-                    filter: "blur(0px)",
-                  }}
-                  viewport={{
-                    once: true,
-                    amount: 0.3,
-                  }}
-                  transition={{
-                    duration: 0.9,
-                    delay: idx * 0.16,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`inline-block ${
-                    line.highlight ? "text-highlight" : ""
-                  }`}
-                >
-                  {line.text}
-                </motion.span>
-              </span>
-            ))}
-          </h2>
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.94, x: 24 }}
+            whileInView={{ opacity: 1, scale: 1, x: 0 }}
+            whileHover={reducedMotion ? undefined : { y: -5 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{
+              duration: 0.75,
+              delay: 0.35,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="relative hidden aspect-square min-h-72 items-center justify-center rounded-full lg:col-span-4 lg:flex"
+            aria-hidden="true"
+          >
+            <div className="absolute inset-2 rounded-full bg-[radial-gradient(circle_at_center,rgba(var(--highlight-rgb),0.13)_0%,transparent_52%,rgba(var(--foreground-rgb),0.025)_70%,transparent_72%)]" />
+
+            <motion.div
+              animate={reducedMotion ? undefined : { rotate: 360 }}
+              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-[12%] rounded-full border border-dashed border-highlight/30"
+            >
+              <motion.span
+                animate={reducedMotion ? undefined : { scale: [1, 1.55, 1] }}
+                transition={{
+                  duration: 2.4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute top-0 left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-highlight shadow-[0_0_22px_var(--highlight)]"
+              />
+              <span className="absolute right-[5%] bottom-[18%] size-2.5 rounded-full bg-accent shadow-[0_0_16px_var(--accent)]" />
+              <span className="absolute bottom-[6%] left-[20%] size-1.5 rounded-full bg-primary" />
+            </motion.div>
+
+            <motion.div
+              animate={reducedMotion ? undefined : { rotate: -360 }}
+              transition={{ duration: 17, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-[23%] rounded-full border border-border/80"
+            >
+              <span className="absolute top-[8%] right-[8%] size-2 rounded-full bg-foreground/50" />
+              <span className="absolute bottom-[8%] left-[8%] size-2 rounded-full bg-highlight/70" />
+            </motion.div>
+
+            <motion.div
+              animate={
+                reducedMotion
+                  ? undefined
+                  : { scale: [0.82, 1.28], opacity: [0.5, 0] }
+              }
+              transition={{ duration: 3.2, repeat: Infinity, ease: "easeOut" }}
+              className="absolute size-44 rounded-full border border-highlight/25"
+            />
+            <motion.div
+              animate={
+                reducedMotion
+                  ? undefined
+                  : { scale: [0.82, 1.28], opacity: [0.35, 0] }
+              }
+              transition={{
+                duration: 3.2,
+                delay: 1.6,
+                repeat: Infinity,
+                ease: "easeOut",
+              }}
+              className="absolute size-44 rounded-full border border-accent/20"
+            />
+
+            <motion.div
+              animate={
+                reducedMotion
+                  ? undefined
+                  : { y: [0, -7, 0], rotateY: [0, 4, 0] }
+              }
+              transition={{
+                duration: 4.8,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="shadow-editorial relative z-10 flex size-40 flex-col items-center justify-center rounded-full border border-highlight/30 bg-card/90 text-center backdrop-blur-xl"
+              style={{ transformPerspective: 800 }}
+            >
+              <motion.span
+                animate={reducedMotion ? undefined : { scale: [1, 1.08, 1] }}
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="mb-3 flex size-12 items-center justify-center rounded-full border border-highlight/20 bg-highlight/10 text-highlight"
+              >
+                <Mail className="size-5" aria-hidden="true" />
+              </motion.span>
+              <p className="font-mono text-[9px] tracking-[0.24em] text-muted-foreground uppercase">
+                Current status
+              </p>
+              <p className="mt-1.5 max-w-28 font-heading text-sm leading-tight font-semibold text-foreground">
+                Open to opportunities
+              </p>
+            </motion.div>
+
+            <motion.div
+              animate={
+                reducedMotion
+                  ? undefined
+                  : { y: [0, -5, 0], rotate: [-2, 2, -2] }
+              }
+              transition={{
+                duration: 5.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute top-[16%] right-[2%] z-20 rounded-full border border-border bg-card/95 px-3 py-1.5 font-mono text-[9px] tracking-[0.16em] text-foreground shadow-lg backdrop-blur-md"
+            >
+              <span className="mr-1.5 inline-block size-1.5 rounded-full bg-highlight shadow-[0_0_8px_var(--highlight)]" />
+              AVAILABLE
+            </motion.div>
+
+            <motion.div
+              animate={
+                reducedMotion ? undefined : { y: [0, 6, 0], rotate: [2, -2, 2] }
+              }
+              transition={{
+                duration: 6.2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0.4,
+              }}
+              className="absolute bottom-[18%] left-[-1%] z-20 rounded-lg border border-border bg-card/95 px-3 py-2 font-mono text-[9px] tracking-[0.12em] text-muted-foreground shadow-lg backdrop-blur-md"
+            >
+              <span className="text-highlight">&lt;/&gt;</span> BUILDING IDEAS
+            </motion.div>
+
+            <div className="absolute top-10 left-5 font-mono text-[9px] tracking-[0.28em] text-muted-foreground/60 uppercase">
+              {new Date().getFullYear()}
+            </div>
+            <span className="absolute right-3 bottom-5 font-mono text-[9px] tracking-[0.22em] text-highlight uppercase">
+              Let&apos;s talk
+            </span>
+          </motion.div>
         </div>
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -197,7 +340,7 @@ export function ContactSection() {
 
             <DeveloperMascot
               pose="welcoming"
-              bubble="Let's chat about your next role or product idea!"
+              bubble="Open to exciting ideas and opportunities!"
               size="sm"
             />
 
@@ -295,8 +438,21 @@ export function ContactSection() {
                 Send a message
               </p>
               <span className="font-mono text-label text-muted-foreground">
-                SMTP · lathikakotian34@gmail.com
+                TO · lathikakotian34@gmail.com
               </span>
+            </div>
+
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -435,9 +591,6 @@ export function ContactSection() {
             ) : null}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <p className="font-mono text-label text-muted-foreground">
-                Validated with Zod · Delivered via Nodemailer SMTP
-              </p>
               <Magnetic>
                 <Button
                   type="submit"

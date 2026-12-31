@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+import { getSmtpConfig } from "@/lib/env";
 import { contactFormSchema } from "@/lib/validations";
 
 // Nodemailer requires the Node.js runtime (not Edge).
 export const runtime = "nodejs";
+
+const MAX_BODY_BYTES = 16_384; // 16 KB
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_MAX_REQUESTS = 5;
+
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
 
 function escapeHtml(value: string): string {
   return value
@@ -16,17 +23,83 @@ function escapeHtml(value: string): string {
 }
 
 /**
- * Contact submission endpoint powered by Gmail SMTP + Nodemailer.
- * - Validates input strictly with Zod.
- * - Escapes HTML to prevent injection inside email clients.
- * - Reads credentials strictly from server-side environment variables (.env.local / Vercel).
- * - Never exposes SMTP credentials in logs or API responses.
+ * Strips CR/LF and ASCII control characters to prevent email header injection.
+ */
+function stripHeaderControls(value: string): string {
+  return value.replaceAll(/[\r\n\u0000-\u001F\u007F]/g, " ").trim();
+}
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    return forwarded.split(",")[0]?.trim() || "unknown";
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function checkRateLimit(ip: string): { allowed: boolean; retryAfter: number } {
+  const now = Date.now();
+
+  // Prune expired buckets opportunistically
+  for (const [key, entry] of rateLimitStore.entries()) {
+    if (entry.resetAt <= now) {
+      rateLimitStore.delete(key);
+    }
+  }
+
+  const existing = rateLimitStore.get(ip);
+  if (!existing || existing.resetAt <= now) {
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return { allowed: true, retryAfter: 0 };
+  }
+
+  if (existing.count >= RATE_LIMIT_MAX_REQUESTS) {
+    const retryAfter = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+    return { allowed: false, retryAfter };
+  }
+
+  existing.count += 1;
+  return { allowed: true, retryAfter: 0 };
+}
+
+/**
+ * Hardened contact endpoint powered by Gmail SMTP + Nodemailer.
+ * Protections: body size cap, IP rate limiting, honeypot trap, Zod validation,
+ * header-injection stripping, HTML escaping, and safe error responses.
  */
 export async function POST(request: Request) {
-  let body: unknown;
+  const contentLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      { error: "Request body is too large." },
+      { status: 413 },
+    );
+  }
 
+  const ip = getClientIp(request);
+  const rate = checkRateLimit(ip);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error: "Too many messages sent recently. Please try again later.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfter) },
+      },
+    );
+  }
+
+  let body: unknown;
   try {
-    body = await request.json();
+    const rawText = await request.text();
+    if (rawText.length > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { error: "Request body is too large." },
+        { status: 413 },
+      );
+    }
+    body = JSON.parse(rawText);
   } catch {
     return NextResponse.json(
       { error: "Invalid JSON request body." },
@@ -35,7 +108,6 @@ export async function POST(request: Request) {
   }
 
   const parsed = contactFormSchema.safeParse(body);
-
   if (!parsed.success) {
     return NextResponse.json(
       {
@@ -46,66 +118,60 @@ export async function POST(request: Request) {
     );
   }
 
-  const host = (process.env.SMTP_HOST ?? "smtp.gmail.com").trim();
-  const port = Number.parseInt(process.env.SMTP_PORT ?? "465", 10);
-  const secure = process.env.SMTP_SECURE
-    ? process.env.SMTP_SECURE.toLowerCase() === "true"
-    : port === 465;
-  const user = (process.env.SMTP_USER ?? "").trim();
-  const pass = (process.env.SMTP_PASS ?? "").replaceAll(" ", "").trim();
-  const recipient = (
-    process.env.CONTACT_EMAIL_TO ??
-    user ??
-    "lathikakotian34@gmail.com"
-  ).trim();
-  const fromAddress = (
-    process.env.CONTACT_EMAIL_FROM ?? `Portfolio Contact <${user}>`
-  ).trim();
+  const { name, email, subject, message, website } = parsed.data;
 
-  if (!user || !pass) {
+  // Honeypot triggered — respond neutrally without calling SMTP
+  if (website && website.trim().length > 0) {
+    return NextResponse.json(
+      {
+        message:
+          "Message sent successfully! Thank you for reaching out — I'll get back to you soon.",
+      },
+      { status: 200 },
+    );
+  }
+
+  const smtp = getSmtpConfig();
+  if (!smtp) {
     return NextResponse.json(
       {
         error:
-          "SMTP credentials are not configured yet. Add SMTP_USER and SMTP_PASS (your Gmail App Password) to lathika-portfolio/.env.local and restart the server.",
+          "SMTP credentials are not configured yet. Add SMTP_USER and SMTP_PASS (your Gmail App Password) to .env.local and restart the server.",
       },
       { status: 501 },
     );
   }
 
-  if (Number.isNaN(port) || port <= 0) {
-    return NextResponse.json(
-      { error: "Invalid SMTP_PORT configuration." },
-      { status: 500 },
-    );
-  }
+  const cleanName = stripHeaderControls(name);
+  const cleanEmail = stripHeaderControls(email);
+  const cleanSubject = stripHeaderControls(subject);
 
-  const { name, email, subject, message } = parsed.data;
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safeSubject = escapeHtml(subject);
+  const safeName = escapeHtml(cleanName);
+  const safeEmail = escapeHtml(cleanEmail);
+  const safeSubject = escapeHtml(cleanSubject);
   const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
 
   const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure,
+    host: smtp.host,
+    port: smtp.port,
+    secure: smtp.secure,
     auth: {
-      user,
-      pass,
+      user: smtp.user,
+      pass: smtp.pass,
     },
   });
 
   try {
     const info = await transporter.sendMail({
-      from: fromAddress,
-      to: recipient || "lathikakotian34@gmail.com",
-      replyTo: email,
-      subject: `[Portfolio] ${subject}`,
+      from: smtp.from,
+      to: smtp.to,
+      replyTo: cleanEmail,
+      subject: `[Portfolio] ${cleanSubject}`,
       text: [
         "New portfolio contact message",
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Subject: ${subject}`,
+        `Name: ${cleanName}`,
+        `Email: ${cleanEmail}`,
+        `Subject: ${cleanSubject}`,
         "",
         message,
       ].join("\n"),
@@ -145,7 +211,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Unable to send email right now. Please verify your SMTP_USER and Gmail App Password in .env.local.",
+          "Unable to send email right now. Please try again later or email directly.",
       },
       { status: 502 },
     );

@@ -47,7 +47,6 @@ const HeroScene = dynamic(
 );
 
 const SEQUENCE_WORDS = ["DESIGN.", "DEVELOP.", "BUILD.", "INNOVATE."] as const;
-const HEADING_LINES = [["Software"], ["Developer"]] as const;
 
 const TECH_TICKER = [
   "Angular",
@@ -200,7 +199,9 @@ export function HeroSection() {
               <span aria-hidden="true" className="text-border">
                 {"//"}
               </span>
-              <span className="text-muted-foreground">{siteConfig.profession}</span>
+              <span className="text-muted-foreground">
+                {siteConfig.profession}
+              </span>
             </div>
 
             <div className="inline-flex items-center gap-2 font-mono text-label tracking-meta text-foreground uppercase">

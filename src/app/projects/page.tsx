@@ -12,6 +12,31 @@ export const metadata: Metadata = {
   title: "Projects",
   description:
     "Professional company projects at SharpSuite Business Solutions LLP and independently developed personal projects by Lathika Kotian.",
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "Projects | Lathika Kotian",
+    description:
+      "Professional company projects at SharpSuite Business Solutions LLP and independently developed personal projects by Lathika Kotian.",
+    url: "/projects",
+    type: "website",
+    images: [
+      {
+        url: "/images/og/og-banner.jpg",
+        width: 1733,
+        height: 907,
+        alt: "Lathika Kotian — Software Developer Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | Lathika Kotian",
+    description:
+      "Professional company projects at SharpSuite Business Solutions LLP and independently developed personal projects by Lathika Kotian.",
+    images: ["/images/og/og-banner.jpg"],
+  },
 };
 
 export default function ProjectsPage() {

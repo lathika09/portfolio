@@ -9,6 +9,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { ScrollHud } from "@/components/layout/scroll-hud";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { PortfolioJsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/data/experience";
 import { getSiteUrl } from "@/lib/utils";
 import "./globals.css";
@@ -45,8 +46,11 @@ const themeInitScript = `
 })();
 `;
 
+const siteUrl = getSiteUrl();
+const ogImageUrl = `${siteUrl}/images/og/og-banner.jpg`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL(siteUrl),
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
@@ -54,30 +58,57 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "Lathika Kotian",
+    "Software Developer",
     "Frontend Developer",
     "Full Stack Developer",
-    "React",
+    "Angular",
+    "React.js",
     "Next.js",
+    "Express.js",
+    "RabbitMQ",
+    "Microservices",
+    "PostgreSQL",
+    "Sequelize",
     "TypeScript",
     "Tailwind CSS",
-    "PostgreSQL",
-    "Portfolio",
   ],
+  authors: [{ name: siteConfig.name, url: siteUrl }],
+  creator: siteConfig.name,
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: siteUrl,
     siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,
+    images: [
+      {
+        url: ogImageUrl,
+        width: 1733,
+        height: 907,
+        alt: "Lathika Kotian — Software Developer | Driven by Curiosity. Defined by Code.",
+        type: "image/jpeg",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
+    images: [ogImageUrl],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -96,6 +127,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <PortfolioJsonLd />
       </head>
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <a

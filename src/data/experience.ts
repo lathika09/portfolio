@@ -169,14 +169,14 @@ export const socialLinks: SocialLink[] = [
     label: "LinkedIn",
     handle: "linkedin.com/in/lathika-kotian",
     platform: "linkedin",
-    href: 'https://www.linkedin.com/in/lathika-kotian-1aa641223/',
+    href: "https://www.linkedin.com/in/lathika-kotian-1aa641223/",
   },
   {
     id: "github",
     label: "GitHub",
     handle: "github.com/lathika09",
     platform: "github",
-    href: 'https://github.com/lathika09',
+    href: "https://github.com/lathika09",
   },
 ];
 

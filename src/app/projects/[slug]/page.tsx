@@ -44,6 +44,29 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} | Lathika Kotian`,
+      description: project.summary,
+      url: `/projects/${project.slug}`,
+      type: "article",
+      images: [
+        {
+          url: "/images/og/og-banner.jpg",
+          width: 1733,
+          height: 907,
+          alt: `${project.title} — Lathika Kotian`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | Lathika Kotian`,
+      description: project.summary,
+      images: ["/images/og/og-banner.jpg"],
+    },
   };
 }
 
